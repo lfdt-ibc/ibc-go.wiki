@@ -1,5 +1,3 @@
-# How to upgrade ibc-go
-
 This is a step-by-step guide of how to upgrade ibc-go. The example explained in this guide assumes the following:
 
 - An upgrade of ibc-go from v2 to v3.
