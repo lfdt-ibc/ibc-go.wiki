@@ -1,1 +1,1 @@
-Welcome to the ibc-go wiki!
+* [[How to upgrade ibc-go]]
