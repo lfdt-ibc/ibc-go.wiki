@@ -62,7 +62,7 @@ This is the command that we need to run:
 
 The upgrade height is the block height at which the chain will panic if the proposal is accepted. It must be a block height that is committed after the voting period finishes (the proposal will not be considered as passed if the voting period finishes after the upgrade height, even if enough voting power has voted `yes` for the proposal). To find out the current block height we can run the command `./gaiad status --node http://localhost:27000`, which would give a similar output as this:
 
-```
+```json
 {
   "NodeInfo": {
     "protocol_version": {
