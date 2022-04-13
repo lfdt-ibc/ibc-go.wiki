@@ -12,7 +12,7 @@ Therefore based on your own situation, you might need to adjust the parameters o
 
 For the purposes of this example we are going to change some of the `gov` parameters in the `genesis.json` file, so that we can complete the upgrade faster. These are the changes needed:
 
-```json|diff
+```json,diff
 "gov": {
   "starting_proposal_id": "1",
   "deposits": [],
