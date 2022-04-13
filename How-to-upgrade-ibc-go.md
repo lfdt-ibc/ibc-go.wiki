@@ -153,7 +153,7 @@ We vote `yes` for the proposal by executing the following command:
 
 Now we wait 180 seconds for the voting period to finish and when the block height reaches 50, then we can check that the proposal has passed by executing the command `./gaiad q gov proposals --node http://localhost:27000`, which would give a similar output as this:
 
-```
+```yaml
 pagination:
   next_key: null
   total: "0"
