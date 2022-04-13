@@ -63,7 +63,44 @@ This is the command that we need to run:
 The upgrade height is the block height at which the chain will panic if the proposal is accepted. It must be a block height that is committed after the voting period finishes (the proposal will not be considered as passed if the voting period finishes after the upgrade height, even if enough voting power has voted `yes` for the proposal). To find out the current block height we can run the command `./gaiad status --node http://localhost:27000`, which would give a similar output as this:
 
 ```
-{"NodeInfo":{"protocol_version":{"p2p":"8","block":"11","app":"0"},"id":"55656b6e7e80499c2ca5727aa7e6516b6ac61cbd","listen_addr":"tcp://0.0.0.0:27003","network":"chain1","version":"v0.34.15","channels":"40202122233038606100","moniker":"chain1","other":{"tx_index":"on","rpc_address":"tcp://0.0.0.0:27000"}},"SyncInfo":{"latest_block_hash":"1C99A7BD5CC6014D604CCBF135BC46C329B2FF8E368DD21AD2E48404E7F8F8B9","latest_app_hash":"E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855","latest_block_height":"1","latest_block_time":"2021-11-05T10:07:02.833229Z","earliest_block_hash":"1C99A7BD5CC6014D604CCBF135BC46C329B2FF8E368DD21AD2E48404E7F8F8B9","earliest_app_hash":"E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855","earliest_block_height":"1","earliest_block_time":"2021-11-05T10:07:02.833229Z","catching_up":false},"ValidatorInfo":{"Address":"C177A466BCB22688D7C197B5DE28CCBEB0D64090","PubKey":{"type":"tendermint/PubKeyEd25519","value":"j3nRik8uLd7xcA7VG8zsa7v7zhA/6iM5u6+w4V1I1zk="},"VotingPower":"10"}}
+{
+  "NodeInfo": {
+    "protocol_version": {
+      "p2p": "8",
+      "block": "11",
+      "app": "0"
+    },
+    "id": "55656b6e7e80499c2ca5727aa7e6516b6ac61cbd",
+    "listen_addr": "tcp://0.0.0.0:27003",
+    "network": "chain1",
+    "version": "v0.34.15",
+    "channels": "40202122233038606100",
+    "moniker": "chain1",
+    "other": {
+      "tx_index": "on",
+      "rpc_address": "tcp://0.0.0.0:27000"
+    }
+  },
+  "SyncInfo": {
+    "latest_block_hash": "1C99A7BD5CC6014D604CCBF135BC46C329B2FF8E368DD21AD2E48404E7F8F8B9",
+    "latest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "latest_block_height": "1",
+    "latest_block_time": "2021-11-05T10:07:02.833229Z",
+    "earliest_block_hash": "1C99A7BD5CC6014D604CCBF135BC46C329B2FF8E368DD21AD2E48404E7F8F8B9",
+    "earliest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "earliest_block_height": "1",
+    "earliest_block_time": "2021-11-05T10:07:02.833229Z",
+    "catching_up": false
+  },
+  "ValidatorInfo": {
+    "Address": "C177A466BCB22688D7C197B5DE28CCBEB0D64090",
+    "PubKey": {
+      "type": "tendermint/PubKeyEd25519",
+      "value": "j3nRik8uLd7xcA7VG8zsa7v7zhA/6iM5u6+w4V1I1zk="
+    },
+    "VotingPower": "10"
+  }
+}
 ```
 
 The `latest_block_height` is 2, so we chose 50 for the upgrade height to make sure that the voting period will finish before block height 50 is reached. 
