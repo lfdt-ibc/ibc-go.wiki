@@ -107,7 +107,7 @@ The `latest_block_height` is 2, so we chose 50 for the upgrade height to make su
 
 We can now query the chain to get the proposal information by executing the command `./gaiad q gov proposals --node http://localhost:27000`, which would give a similar output as this:
 
-```
+```yaml
 pagination:
   next_key: null
   total: "0"
