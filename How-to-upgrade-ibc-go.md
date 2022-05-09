@@ -205,15 +205,13 @@ We stop the chain and swap the binary now. The new binary includes an upgrade ha
 
 In this particular example the upgrade has set the host and controller submodule params of ICS-27. And we can check that those parameters are set:
 
-`./gaiad q interchain-accounts controller params --height 100 --node http://localhost:27000`
-
-```
+```yaml
+> ./gaiad q interchain-accounts controller params --height 100 --node http://localhost:27000`
 controller_enabled: true
 ```
 
-`./gaiad q interchain-accounts host params --height 100 --node http://localhost:27000`
-
-```
+```yaml
+> ./gaiad q interchain-accounts host params --height 100 --node http://localhost:27000`
 allow_messages:
 - /cosmos.bank.v1beta1.MsgSend
 host_enabled: true
