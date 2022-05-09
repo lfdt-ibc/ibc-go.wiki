@@ -708,9 +708,10 @@ simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
 
 Then we prepend a [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66), sign the transaction and broadcast it. Please note that `jq` is used to manipulate the transaction JSON file, making it a multi-message transaction. In practise, this multi-message transaction would be built using a gRPC or web client, for example, a web-based wallet application could fulfill this role.
 
-```
+`
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" }] + .' transfer.json > incentivized_transfer.json
-```
+`
+
 ```
 simd tx sign incentivized_transfer.json \
 --from $WALLET_1 \
@@ -719,6 +720,7 @@ simd tx sign incentivized_transfer.json \
 --home ./data/test-1 \
 --node tcp://localhost:16657 > signed.json
 ```
+
 ```
 simd tx broadcast signed.json \
 --home ./data/test-1 \
@@ -831,9 +833,9 @@ simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
 
 Using again `jq` we are going to prepend this time two [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) messages to the transaction JSON file, making it a multi-message transaction:
 
-```
+`
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" },{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos10h9stc5v6ntgeygf5xf945njqq5h32r53uquvw" }] + .' transfer.json > incentivized_transfer.json
-```
+`
 
 The signer of the first [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message is the address of `WALLET_1` and the signer of the second [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message is the address of `WALLET_2`.
 
