@@ -289,7 +289,8 @@ logs:
 The relayer should be stopped and thus the packet should not be relayed yet. We are now going to asynchronously incentivize the packet with sequence 1 on port `transfer` and channel `channel-0`, signed by account `WALLET_1` on chain `test-1`:
 
 ```yaml
-# incentivize packet with 50stake for MsgRecvPacket, 25stake for MsgAcknowledgement and 10stake for MsgTimeout
+# incentivize packet with 50stake for MsgRecvPacket, 
+# 25stake for MsgAcknowledgement and 10stake for MsgTimeout
 simd tx ibc-fee pay-packet-fee transfer channel-0 1 \
 --recv-fee 50stake \
 --ack-fee 25stake \
