@@ -1,7 +1,7 @@
 This document outlines the setup of an e2e local environment and the sample usage of the fee middleware module applied to ICS20 fungible token transfers. The fee middleware module exposes two different ways to pay fees for relaying IBC packets:
 
-- using the [`MsgPayPacketFeeAsync`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L71-L82), which enables the payment of fees for a packet at a specified sequence;
-- and using the [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66), which enables the payment of fees for a packet at the next sequence send and should be combined with the message that will be paid for. 
+- using the [`MsgPayPacketFeeAsync`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L71-L82) message, which enables the payment of fees for a packet at a specified sequence;
+- and using the [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message, which enables the payment of fees for a packet at the next sequence send and should be combined with the message that will be paid for. 
 
 The use of both methods will be demonstrated in this guide.
 
