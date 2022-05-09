@@ -4,4 +4,4 @@
 
 ## Tutorials
 
-* [[Fee--enabled fungible token transfers]]
+* [[Fee-enabled fungible token transfers]]
