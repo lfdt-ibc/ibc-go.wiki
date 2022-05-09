@@ -84,7 +84,10 @@ export WALLET_3=$(simd keys show wallet3 -a --keyring-backend test --home ./data
 We can now initiate a handshake for a new fee-enabled transfer channel using the existing connection:
 
 ```
-hermes -c ./network/hermes/config.toml create channel test-1 connection-0 --port-a transfer --port-b transfer -v "{\"fee_version\":\"ics29-1\",\"app_version\":\"ics20-1\"}"
+hermes -c ./network/hermes/config.toml create channel test-1 connection-0 \
+--port-a transfer \
+--port-b transfer \
+-v "{\"fee_version\":\"ics29-1\",\"app_version\":\"ics20-1\"}"
 ```
 
 Once the handshake finishes, we can query the channels on both chains to ensure the handshake completed successfully:
@@ -176,7 +179,12 @@ Unsurprisingly, both ends of the channel have fee enabled.
 All incentivization fees are paid to accounts on the chain from where the IBC packets originate. To ensure that the relayer that delivers the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on the destination chain is correctly compensated, the counterparty relayer address (i.e. the account address of the relayer on the source chain) needs to be registered on the destination chain. Throughout this guide the source chain is `test-1` and the destination chain is `test-2`, therefore we need to register the account address of the relayer on chain `test-1` (`RLY_1`) on chain `test-2` (where the relayer has the account address `RLY_2`):
 
 ```
-simd tx ibc-fee register-counterparty $RLY_2 $RLY_1 channel-0 --from $RLY_2 --home ./data/test-2 --node tcp://localhost:26657 --keyring-backend test --chain-id test-2
+simd tx ibc-fee register-counterparty $RLY_2 $RLY_1 channel-0 \
+--from $RLY_2\
+--home ./data/test-2 \
+--node tcp://localhost:26657 \
+--keyring-backend test \
+--chain-id test-2
 ```
 
 Once the above command succeeds, then we can verify which counterparty address is registered on chain `test-2` for account `RLY_2`:
@@ -216,7 +224,12 @@ We are going to send `1000stake` from `WALLET_1` on chain `test-1` to the accoun
 We send the IBC transfer from `WALLET_1` to `WALLET_3`:
 
 ```
-simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake --from $WALLET_1 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657
+simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 And we verify that the amount of `1000stake` has been escrowed (i.e. the balance of `WALLET_1` has decreased by `1000stake`):
@@ -267,7 +280,15 @@ The relayer should be stopped and thus the packet should not be relayed yet. We 
 
 ```yaml
 # incentivize packet with 50stake for MsgRecvPacket, 25stake for MsgAcknowledgement and 10stake for MsgTimeout
-simd tx ibc-fee pay-packet-fee transfer channel-0 1 --recv-fee 50stake --ack-fee 25stake --timeout-fee 10stake --from $WALLET_1 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657
+simd tx ibc-fee pay-packet-fee transfer channel-0 1 \
+--recv-fee 50stake \
+--ack-fee 25stake \
+--timeout-fee 10stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 In the case of a successful relay of the packet, the receive and acknowledgement fees will be paid out to the relayer address which has submitted the `MsgRecvPacket` and `MsgAcknowledgement` messages, and the timeout fee will be reimbursed to the paying account (`WALLET_1`).
@@ -443,7 +464,12 @@ pagination:
 We send the IBC transfer from `WALLET_1` to `WALLET_3`:
 
 ```
-simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake --from $WALLET_1 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657
+simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 And we verify that the amount of `1000stake` has been escrowed (i.e. the balance of `WALLET_1` has decreased by `1000stake`):
@@ -463,12 +489,28 @@ We are going now to incentivize the packet (which has sequence number 2, since t
 
 ```yaml
 # pay fees with account WALLET_1
-> simd tx ibc-fee pay-packet-fee transfer channel-0 2 --recv-fee 50stake --ack-fee 25stake --timeout-fee 10stake --from $WALLET_1 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657
+> simd tx ibc-fee pay-packet-fee transfer channel-0 2 \
+--recv-fee 50stake \
+--ack-fee 25stake \
+--timeout-fee 10stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 ```yaml
 # pay fees with account WALLET_2
-> simd tx ibc-fee pay-packet-fee transfer channel-0 2 --recv-fee 50stake --ack-fee 25stake --timeout-fee 10stake --from $WALLET_2 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657
+> simd tx ibc-fee pay-packet-fee transfer channel-0 2 \
+--recv-fee 50stake \
+--ack-fee 25stake \
+--timeout-fee 10stake \
+--from $WALLET_2 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 We can now check the balances of both accounts to see that the incentivization funds (`85stake` in total) have been escrowed successfully:
@@ -655,17 +697,33 @@ pagination:
 We first generate (not execute) an IBC transfer transaction (again `1000stake` from `WALLET_1` to `WALLET_3`):
 
 ```
-simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake --from $WALLET_1 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657 --generate-only > transfer.json
+simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657 \
+--generate-only > transfer.json
 ```
 
 Then we prepend a [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66), sign the transaction and broadcast it. Please note that `jq` is used to manipulate the transaction JSON file, making it a multi-message transaction. In practise, this multi-message transaction would be built using a gRPC or web client, for example, a web-based wallet application could fulfill this role.
 
 ```
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" }] + .' transfer.json > incentivized_transfer.json
-
-simd tx sign incentivized_transfer.json --from $WALLET_1 --keyring-backend test --chain-id test-1 --home ./data/test-1 --node tcp://localhost:16657 > signed.json
-
-simd tx broadcast signed.json --home ./data/test-1 --chain-id test-1 --node tcp://localhost:16657
+```
+```
+simd tx sign incentivized_transfer.json \
+--from $WALLET_1 \
+--keyring-backend test \
+--chain-id test-1 \
+--home ./data/test-1 \
+--node tcp://localhost:16657 > signed.json
+```
+```
+simd tx broadcast signed.json \
+--home ./data/test-1 \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 We now query chain `test-1` to retrieve all unrelayed incentivized packets on port `transfer` and channel `channel-0`:
@@ -762,7 +820,13 @@ pagination:
 Similarly as in the [previous section](#multi-message-transaction-with-single-msgpaypacketfee-message---success-scenario) we first generate (not execute) an IBC transfer transaction (again `1000stake` from `WALLET_1` to `WALLET_3`):
 
 ```
-simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake --from $WALLET_1 --home ./data/test-1 --keyring-backend test --chain-id test-1 --node tcp://localhost:16657 --generate-only > transfer.json
+simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657 \
+--generate-only > transfer.json
 ```
 
 Using again `jq` we are going to prepend this time two [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) messages to the transaction JSON file, making it a multi-message transaction:
@@ -777,18 +841,33 @@ Now we need to sign the transaction, and since we need to sign it with both `WAL
 
 ```yaml
 # sign transaction with `WALLET_1` account
-simd tx sign incentivized_transfer.json --from $WALLET_1 --sign-mode amino-json  --keyring-backend test --chain-id test-1 --home ./data/test-1 --node tcp://localhost:16657 > signed_wallet1.json
+simd tx sign incentivized_transfer.json \
+--from $WALLET_1 \
+--sign-mode amino-json \
+--keyring-backend test \
+--chain-id test-1 \
+--home ./data/test-1 \
+--node tcp://localhost:16657 > signed_wallet1.json
 ```
 
 ```yaml
 # sign transaction with `WALLET_2` account
-simd tx sign signed_wallet1.json --from $WALLET_2 --sign-mode amino-json --keyring-backend test --chain-id test-1 --home ./data/test-1 --node tcp://localhost:16657 > signed_wallet1_and_wallet2.json
+simd tx sign signed_wallet1.json \
+--from $WALLET_2 \
+--sign-mode amino-json \
+--keyring-backend test \
+--chain-id test-1 \
+--home ./data/test-1 \
+--node tcp://localhost:16657 > signed_wallet1_and_wallet2.json
 ```
 
 And finally we broadcast the signed transaction:
 
 ```
-simd tx broadcast signed_wallet1_and_wallet2.json --home ./data/test-1 --chain-id test-1 --node tcp://localhost:16657
+simd tx broadcast signed_wallet1_and_wallet2.json \
+--home ./data/test-1 \
+--chain-id test-1 \
+--node tcp://localhost:16657
 ```
 
 We now query chain `test-1` to retrieve all unrelayed incentivized packets on port `transfer` and channel `channel-0`:
