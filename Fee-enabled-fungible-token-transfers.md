@@ -752,7 +752,7 @@ incentivized_packets:
     sequence: "3"
 ```
 
-The information matches what we expect (i.e fees paid by `WALLET_1` for the next IBC packet, which has sequence number 3). We can now start the relayer:
+The information matches what we expect (i.e. fees paid by `WALLET_1` for the next IBC packet, which has sequence number 3). We can now start the relayer:
 
 ```yaml
 # start relaying if not previously started
@@ -837,7 +837,7 @@ Using again `jq` we are going to prepend this time two [`MsgPayPacketFee`](https
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" },{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos10h9stc5v6ntgeygf5xf945njqq5h32r53uquvw" }] + .' transfer.json > incentivized_transfer.json
 `
 
-The signer of the first [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message is the address of `WALLET_1` and the signer of the second [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message is the address of `WALLET_2`.
+The signer of the first [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/ffee/v1/tx.proto#L49-L66) message is the address of `WALLET_1` and the signer of the second [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message is the address of `WALLET_2`.
 
 Now we need to sign the transaction, and since we need to sign it with both `WALLET_1` and `WALLET_2` accounts, we need to use the flag `--sign-mode amino-json`. The first signer (`WALLET_1`) will sign the unsigned transaction file (`incentivized_transfer.json`), but the second signer (`WALLET_2`) will sign the file signed by previous signer (`signed_wallet1.json`):
 
