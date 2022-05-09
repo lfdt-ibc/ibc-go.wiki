@@ -67,16 +67,26 @@ make start-rly
 For convinience, we are going to store a few account addresses as variables in the current shell environment. Execute the following commands to store the relayer addresses on chains `test-1` (account `rly1`) and `test-2` (account `rly2`), respectively:
 
 ```
-export RLY_1=$(simd keys show rly1 -a --keyring-backend test --home ./data/test-1) && echo $RLY_1;
-export RLY_2=$(simd keys show rly2 -a --keyring-backend test --home ./data/test-2) && echo $RLY_2;
+export RLY_1=$(simd keys show rly1 -a \
+--keyring-backend test \
+--home ./data/test-1) && echo $RLY_1;
+export RLY_2=$(simd keys show rly2 -a \
+--keyring-backend test \
+--home ./data/test-2) && echo $RLY_2;
 ```
 
 And execute also the following commands to store the wallet account addresses on chains `test-1` (accounts `wallet1` and `wallet2`) and `test-2` (account `wallet3`) that we will use throughout this guide:
 
 ```
-export WALLET_1=$(simd keys show wallet1 -a --keyring-backend test --home ./data/test-1) && echo $WALLET_1;
-export WALLET_2=$(simd keys show wallet2 -a --keyring-backend test --home ./data/test-1) && echo $WALLET_2;
-export WALLET_3=$(simd keys show wallet3 -a --keyring-backend test --home ./data/test-2) && echo $WALLET_3;
+export WALLET_1=$(simd keys show wallet1 -a \
+--keyring-backend test \
+--home ./data/test-1) && echo $WALLET_1;
+export WALLET_2=$(simd keys show wallet2 -a \
+--keyring-backend test \
+--home ./data/test-1) && echo $WALLET_2;
+export WALLET_3=$(simd keys show wallet3 -a \
+--keyring-backend test \
+--home ./data/test-2) && echo $WALLET_3;
 ```
 
 ### Create a fee-enabled ICS20 fungible token transfer channel
