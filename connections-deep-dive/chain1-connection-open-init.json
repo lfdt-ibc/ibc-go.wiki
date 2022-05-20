@@ -1,0 +1,156 @@
+{
+  "jsonrpc": "2.0",
+  "id": -1,
+  "result": {
+    "hash": "E5078546601DC954E2B3461834B52AA4A2E6ED53EE947E8D6D4F29388120FFF7",
+    "height": "4",
+    "index": 0,
+    "tx_result": {
+      "code": 0,
+      "data": "Ci8KLS9pYmMuY29yZS5jb25uZWN0aW9uLnYxLk1zZ0Nvbm5lY3Rpb25PcGVuSW5pdA==",
+      "log": "[{\"events\":[{\"type\":\"connection_open_init\",\"attributes\":[{\"key\":\"connection_id\",\"value\":\"connection-0\"},{\"key\":\"client_id\",\"value\":\"07-tendermint-0\"},{\"key\":\"counterparty_client_id\",\"value\":\"07-tendermint-0\"},{\"key\":\"counterparty_connection_id\"}]},{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"/ibc.core.connection.v1.MsgConnectionOpenInit\"},{\"key\":\"module\",\"value\":\"ibc_connection\"}]}]}]",
+      "info": "",
+      "gas_wanted": "76831",
+      "gas_used": "69730",
+      "events": [
+        {
+          "type": "coin_spent",
+          "attributes": [
+            {
+              "key": "c3BlbmRlcg==",
+              "value": "Y29zbW9zMWNxNmNleGdtcnlyc2puZ2hsdTNmamp6Zm55eTA3ejhhcDBjZmht",
+              "index": true
+            },
+            {
+              "key": "YW1vdW50",
+              "value": "NzdzdGFrZQ==",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "coin_received",
+          "attributes": [
+            {
+              "key": "cmVjZWl2ZXI=",
+              "value": "Y29zbW9zMTd4cGZ2YWttMmFtZzk2MnlsczZmODR6M2tlbGw4YzVsc2VycXRh",
+              "index": true
+            },
+            {
+              "key": "YW1vdW50",
+              "value": "NzdzdGFrZQ==",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "transfer",
+          "attributes": [
+            {
+              "key": "cmVjaXBpZW50",
+              "value": "Y29zbW9zMTd4cGZ2YWttMmFtZzk2MnlsczZmODR6M2tlbGw4YzVsc2VycXRh",
+              "index": true
+            },
+            {
+              "key": "c2VuZGVy",
+              "value": "Y29zbW9zMWNxNmNleGdtcnlyc2puZ2hsdTNmamp6Zm55eTA3ejhhcDBjZmht",
+              "index": true
+            },
+            {
+              "key": "YW1vdW50",
+              "value": "NzdzdGFrZQ==",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "attributes": [
+            {
+              "key": "c2VuZGVy",
+              "value": "Y29zbW9zMWNxNmNleGdtcnlyc2puZ2hsdTNmamp6Zm55eTA3ejhhcDBjZmht",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "tx",
+          "attributes": [
+            {
+              "key": "ZmVl",
+              "value": "NzdzdGFrZQ==",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "tx",
+          "attributes": [
+            {
+              "key": "YWNjX3NlcQ==",
+              "value": "Y29zbW9zMWNxNmNleGdtcnlyc2puZ2hsdTNmamp6Zm55eTA3ejhhcDBjZmhtLzE=",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "tx",
+          "attributes": [
+            {
+              "key": "c2lnbmF0dXJl",
+              "value": "bXlxaU96VWdDWkRZVDl2YWVqZGFSYnhSTnJ3ZDJlVWlYTnpXMU5TY3hJcDlDY0xvNHNMcEJOOUtKUUpxLzgzcW5mbGNGaUxKVXdIMVBsZXpVQkltZWc9PQ==",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "attributes": [
+            {
+              "key": "YWN0aW9u",
+              "value": "L2liYy5jb3JlLmNvbm5lY3Rpb24udjEuTXNnQ29ubmVjdGlvbk9wZW5Jbml0",
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "connection_open_init",
+          "attributes": [
+            {
+              "key": "Y29ubmVjdGlvbl9pZA==",
+              "value": "Y29ubmVjdGlvbi0w",
+              "index": true
+            },
+            {
+              "key": "Y2xpZW50X2lk",
+              "value": "MDctdGVuZGVybWludC0w",
+              "index": true
+            },
+            {
+              "key": "Y291bnRlcnBhcnR5X2NsaWVudF9pZA==",
+              "value": "MDctdGVuZGVybWludC0w",
+              "index": true
+            },
+            {
+              "key": "Y291bnRlcnBhcnR5X2Nvbm5lY3Rpb25faWQ=",
+              "value": null,
+              "index": true
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "attributes": [
+            {
+              "key": "bW9kdWxl",
+              "value": "aWJjX2Nvbm5lY3Rpb24=",
+              "index": true
+            }
+          ]
+        }
+      ],
+      "codespace": ""
+    },
+    "tx": "CuwBCrABCi0vaWJjLmNvcmUuY29ubmVjdGlvbi52MS5Nc2dDb25uZWN0aW9uT3BlbkluaXQSfwoPMDctdGVuZGVybWludC0wEhgKDzA3LXRlbmRlcm1pbnQtMBoFCgNpYmMaIwoBMRINT1JERVJfT1JERVJFRBIPT1JERVJfVU5PUkRFUkVEKi1jb3Ntb3MxY3E2Y2V4Z21yeXJzam5naGx1M2Zqanpmbnl5MDd6OGFwMGNmaG0SN2hlcm1lcyAwLjEzLjArMjM3NWEwNiAoaHR0cHM6Ly9oZXJtZXMuaW5mb3JtYWwuc3lzdGVtcykSZQpQCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohA2mT6xdK8mbJGLXhpXE6erYpAxo7STdaONx/ihA+ZB25EgQKAggBGAESEQoLCgVzdGFrZRICNzcQn9gEGkCbKqI7NSAJkNhP29p6N1pFvFE2vB3Z5SJc3NbU1JzEin0JwujiwukE30olAmr/zeqd+VwWIslTAfU+V7NQEiZ6"
+  }
+}
