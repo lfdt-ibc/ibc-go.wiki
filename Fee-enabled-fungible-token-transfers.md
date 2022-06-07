@@ -189,7 +189,7 @@ Unsurprisingly, both ends of the channel have fee enabled.
 All incentivization fees are paid to accounts on the chain from where the IBC packets originate. To ensure that the relayer that delivers the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on the destination chain is correctly compensated, the counterparty relayer address (i.e. the account address of the relayer on the source chain) needs to be registered on the destination chain. Throughout this guide the source chain is `test-1` and the destination chain is `test-2`, therefore we need to register the account address of the relayer on chain `test-1` (`RLY_1`) on chain `test-2` (where the relayer has the account address `RLY_2`):
 
 ```
-simd tx ibc-fee register-counterparty $RLY_2 $RLY_1 channel-0 \
+simd tx ibc-fee register-counterparty transfer channel-0 $RLY_2 $RLY_1 \
 --from $RLY_2\
 --home ./data/test-2 \
 --node tcp://localhost:26657 \
