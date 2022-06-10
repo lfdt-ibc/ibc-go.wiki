@@ -103,7 +103,7 @@ The upgrade height is the block height at which the chain will panic if the prop
 }
 ```
 
-The `latest_block_height` is 2, so we chose 50 for the upgrade height to make sure that the voting period will finish before block height 50 is reached. 
+The `latest_block_height` is 1, so we chose 50 for the upgrade height to make sure that the voting period will finish before block height 50 is reached. 
 
 We can now query the chain to get the proposal information by executing the command `./gaiad q gov proposals --node http://localhost:27000`, which would give a similar output as this:
 
