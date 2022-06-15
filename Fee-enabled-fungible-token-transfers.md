@@ -38,7 +38,7 @@ git checkout main
 make install
 ```
 
-- Install [Hermes](https://hermes.informal.systems) `v0.14.0` (this is the latest version at the moment of writing) via cargo:
+- Install [Hermes](https://hermes.informal.systems) `v0.15.0` (this is the latest version at the moment of writing) via cargo:
 
 ```
 cargo install --version 0.15.0 ibc-relayer-cli --bin hermes --locked
