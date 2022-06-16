@@ -647,13 +647,25 @@ timeout_fees:
   denom: stake
 ```
 
-The default timeout of the IBC packet is 10 minutes, so we wait that amount of time before starting the relayer:
+The default timeout of the IBC packet is 10 minutes, so we can either wait that amount of time before starting the relayer:
 
 ```yaml
 # start relaying if not previously started
 make start-rly
 
 #wait for the packet to be timed out and then stop the relayer again.
+```
+
+or using the `--packet-timeout-height` flag set a height which is guaranteed to timeout in the original transfer tx:
+
+```yaml
+simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
+--from $WALLET_1 \
+--home ./data/test-1 \
+--keyring-backend test \
+--chain-id test-1 \
+--node tcp://localhost:16657 \
+--packet-timeout-height 0-3
 ```
 
 Once the packet has timed out, we query the balances of accounts `WALLET_1` and `WALLET_2`:
