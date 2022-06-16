@@ -200,7 +200,7 @@ simd tx ibc-fee register-counterparty-payee transfer channel-0 $RLY_2 $RLY_1 \
 Once the above command succeeds, then we can verify which counterparty address is registered on chain `test-2` for account `RLY_2`:
 
 ```yaml
-> simd q ibc-fee counterparty-address channel-0 $RLY_2 --chain-id test-2 --node tcp://localhost:26657
+> simd q ibc-fee counterparty-payee channel-0 $RLY_2 --chain-id test-2 --node tcp://localhost:26657
 counterparty_address: cosmos1mjk79fjjgpplak5wq838w0yd982gzkyfrk07am
 ```
 
