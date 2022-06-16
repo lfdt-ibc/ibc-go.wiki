@@ -190,7 +190,7 @@ All incentivization fees are paid to accounts on the chain from where the IBC pa
 
 ```
 simd tx ibc-fee register-counterparty transfer channel-0 $RLY_2 $RLY_1 \
---from $RLY_2\
+--from $RLY_2 \
 --home ./data/test-2 \
 --node tcp://localhost:26657 \
 --keyring-backend test \
