@@ -18,7 +18,7 @@ All these three messages can be submitted by different relayer processes and ICS
 - [Setup](#setup)
   - [Bootstrap two chains using the `simd` binary](#bootstrap-two-chains-using-the-simd-binary)
   - [Create a fee-enabled ICS20 fungible token transfer channel](#create-a-fee-enabled-ics20-fungible-token-transfer-channel)
-  - [Register the counterparty relayer address](#register-the-counterparty-relayer-address)
+  - [Register the counterparty payee](#register-the-counterparty-payee)
 - [Asynchronous incentivization of a fungible token transfer](#asynchronous-incentivization-of-a-fungible-token-transfer)
   - [With single `MsgPayPacketFeeAsync` message - success scenario](#with-single-msgpaypacketfeeasync-message---success-scenario)
   - [With multiple `MsgPayPacketFeeAsync` messages - timeout scenario](#with-multiple-msgpaypacketfeeasync-messages---timeout-scenario)
@@ -64,7 +64,7 @@ make init
 make start-rly
 ```
 
-For convinience, we are going to store a few account addresses as variables in the current shell environment. Execute the following commands to store the relayer addresses on chains `test-1` (account `rly1`) and `test-2` (account `rly2`), respectively:
+For convenience, we are going to store a few account addresses as variables in the current shell environment. Execute the following commands to store the relayer addresses on chains `test-1` (account `rly1`) and `test-2` (account `rly2`), respectively:
 
 ```
 export RLY_1=$(simd keys show rly1 -a \
@@ -184,9 +184,9 @@ fee_enabled: true
 
 Unsurprisingly, both ends of the channel have fee enabled.
 
-### Register the counterparty relayer address
+### Register the counterparty payee
 
-All incentivization fees are paid to accounts on the chain from where the IBC packets originate. To ensure that the relayer that delivers the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on the destination chain is correctly compensated, the counterparty relayer address (i.e. the account address of the relayer on the source chain) needs to be registered on the destination chain. Throughout this guide the source chain is `test-1` and the destination chain is `test-2`, therefore we need to register the account address of the relayer on chain `test-1` (`RLY_1`) on chain `test-2` (where the relayer has the account address `RLY_2`):
+All incentivization fees are paid to accounts on the chain from where the IBC packets originate. To ensure that the relayer that delivers the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on the destination chain is correctly compensated, the counterparty payee address (i.e. the account address of the relayer on the source chain) needs to be registered on the destination chain. Throughout this guide the source chain is `test-1` and the destination chain is `test-2`, therefore we need to register the account address of the relayer on chain `test-1` (`RLY_1`) on chain `test-2` (where the relayer has the account address `RLY_2`):
 
 ```
 simd tx ibc-fee register-counterparty-payee transfer channel-0 $RLY_2 $RLY_1 \
@@ -197,14 +197,14 @@ simd tx ibc-fee register-counterparty-payee transfer channel-0 $RLY_2 $RLY_1 \
 --chain-id test-2
 ```
 
-Once the above command succeeds, then we can verify which counterparty address is registered on chain `test-2` for account `RLY_2`:
+Once the above command succeeds, then we can verify which counterparty payee is registered on chain `test-2` for account `RLY_2`:
 
 ```yaml
 > simd q ibc-fee counterparty-payee channel-0 $RLY_2 --chain-id test-2 --node tcp://localhost:26657
 counterparty_address: cosmos1mjk79fjjgpplak5wq838w0yd982gzkyfrk07am
 ```
 
-We see that the counterparty address matches what we expected (i.e. the `RLY_1` address). In this guide we are going to send only packets from chain `test-1` to chain `test-2`, so we only need to register the counterparty address on chain `test-2`. In real life circumstances relayers relay packets on both directions (i.e. from chain `test-1` to `test-2` and also viceversa), and thus relayers should register as well on chain `test-1` the counterparty address to be compensated for delivering the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on chain `test-1`.
+We see that the counterparty payee address matches what we expected (i.e. the `RLY_1` address). In this guide we are going to send only packets from chain `test-1` to chain `test-2`, so we only need to register the counterparty payee on chain `test-2`. In real life circumstances relayers relay packets on both directions (i.e. from chain `test-1` to `test-2` and also viceversa), and thus relayers should register as well on chain `test-1` the counterparty payee address to be compensated for delivering the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on chain `test-1`.
 
 ## Asynchronous incentivization of a fungible token transfer
 
