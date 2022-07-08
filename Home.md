@@ -1,3 +1,11 @@
+ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/ibc). The development is led primarily by Interchain GmbH. Funding for this development comes primarily from the Interchain Foundation, a Swiss non-profit.
+
+## Resources
+
+* [Documentation](https://ibc.cosmos.network)
+* [[Blog posts]]
+* [[Engineering updates]]
+
 ## How-to guides
 
 * [[How to upgrade ibc-go]]
