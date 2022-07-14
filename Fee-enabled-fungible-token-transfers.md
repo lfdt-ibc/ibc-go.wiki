@@ -729,7 +729,7 @@ simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
 --generate-only > transfer.json
 ```
 
-Then we prepend a [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66), sign the transaction and broadcast it. Please note that `jq` is used to manipulate the transaction JSON file, making it a multi-message transaction. In practise, this multi-message transaction would be built using a gRPC or web client, for example, a web-based wallet application could fulfill this role.
+Then we prepend a [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66), sign the transaction and broadcast it. Please note that `jq` is used to manipulate the transaction JSON file, making it a multi-message transaction. In practice, this multi-message transaction would be built using a gRPC or web client, for example, a web-based wallet application could fulfill this role. Note also that the `signer` field uses the address of `WALLET_1`.
 
 `
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" }] + .' transfer.json > incentivized_transfer.json
