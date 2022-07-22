@@ -1,5 +1,3 @@
-# Engineering updates
-
 _The engineering team at Interchain GmbH shares on a bi-weekly basis, on the last day of their 2-week iterations, an update on the progress of the work, the decisions made and the short-term plans with respect to the development of ibc-go._
 
 ---
