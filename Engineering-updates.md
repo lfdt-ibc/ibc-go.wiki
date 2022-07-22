@@ -11,16 +11,16 @@ Iteration 14 has ended today and we have:
   - Changing the [parsing function that splits the full denomation into trace path and base denomination]((https://github.com/cosmos/ibc-go/pull/1730)) to use the channel ID (instead of the port ID `transfer`) as the reference.
 - Almost completed all the issues for the [02-client refactor](https://github.com/orgs/cosmos/projects/7/views/14). There are a few issues in review and a couple of issues that still need to done next iteration.
 - Made lots of progress on the [automated e2e tests](https://github.com/cosmos/ibc-go/milestone/32).
-- Spent some time reviewing two PRs opened by @faddat: one that updates and improves the [linting used in the repository](https://github.com/cosmos/ibc-go/pull/1418); and another one that upgrades [Cosmos SDK 0.46](https://github.com/cosmos/ibc-go/pull/1653). We appreciate very much the contribution of @faddat and him acting very quickly on our feedback.
+- Spent some time reviewing two PRs opened by @faddat: one that updates and improves the [linting used in the repository](https://github.com/cosmos/ibc-go/pull/1418); and another one that upgrades to [Cosmos SDK 0.46](https://github.com/cosmos/ibc-go/pull/1653). We appreciate very much the contribution of @faddat and him acting very quickly on our feedback.
 
 For next iteration:
 
-- Probably on Monday we will cut a `v4.0.0-rc1`. The code for v4.0.0 should now be complete and, unless bugs are found, the final v4.0.0 release should follow the week after. We still have [some manual testing to do](https://github.com/cosmos/ibc-go/issues/1757), but we don't expect that it will surface any issues.
+- Probably on Monday we will cut a `v4.0.0-rc1` tag. The code for v4.0.0 should now be complete and, unless bugs are found, the final v4.0.0 release should follow the week after. We still have [some manual testing to do](https://github.com/cosmos/ibc-go/issues/1757), but we don't expect that it will surface any issues.
 - We should be able also to finalize all the issues for the 02-client refactor. At some point during the iteration we should also be able to cut a `02-client-refactor-beta1` tag. We will also start our QA process for this feature.
 - Regarding the upgrade to Cosmos SDK 0.46, we have decided to release this as v5.0.0 (i.e. after v4.0.0). What was mentioned in the previous update about releasing the upgrade to SDK 0.46 as a new minor version of the v3 release line was not possible: the upgrade to SDK 0.46 contains API breaking changes and according to our [release policy](https://github.com/cosmos/ibc-go/blob/main/RELEASES.md) we need to release those changes as a new major version. Hopefully early in the first week of the iteration we will create a `v5.0.0-beta1` tag.
 - And last, but not least, we will start working on the issues for [channel upgradability](https://github.com/orgs/cosmos/projects/7/views/17) and potentially also make a start on [adding the new channel type](https://github.com/orgs/cosmos/projects/7/views/20)
 
-We have also now updated the [roadmap of ibc-go for Q3](https://github.com/cosmos/ibc-go/blob/main/docs/roadmap/roadmap.md). Please check it out if you're interested to read about our plans for this quarter
+We have also now updated the [roadmap of ibc-go for Q3](https://github.com/cosmos/ibc-go/blob/main/docs/roadmap/roadmap.md). Please check it out if you're interested to read about our plans for this quarter.
 
 That's all for this iteration, folks. Happy IBCing!
 
