@@ -1,3 +1,4 @@
+- [IBC Beyond Light Clients: Solo Machine](https://interchain-io.medium.com/ibc-beyond-light-clients-solo-machine-fb55ba0b0234) 
 - [ELI5: What is IBC?](https://blog.cosmos.network/eli5-what-is-ibc-a212f518715f)
 - [IBC: A Core Primitive for Interchain Native Products](https://interchain-io.medium.com/ibc-a-core-primitive-for-interchain-native-products-38d73519cd66)
 - [Relaying The Message: A Deep Dive Into IBC Relayer Operations](https://interchain-io.medium.com/relaying-the-message-a-deep-dive-into-ibc-relayer-operations-6ff763a2a22f)
