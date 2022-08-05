@@ -26,7 +26,7 @@ _July 22th, 20222_
 
 Iteration 14 has ended today and we have:
 
-- Finished the remaining issues that required code changes for [`v4.0.0`](https://github.com/cosmos/ibc-go/milestone/26), mainly:
+- Finished the remaining issues that required code changes for [v4.0.0](https://github.com/cosmos/ibc-go/milestone/26), mainly:
   - Adding a [migration](https://github.com/cosmos/ibc-go/pull/1680) to fix any malformed trace path information that could have been generated as a result of transfering tokens whose base denomination contains slashes to a receiving chain that had not upgraded to adding support for it. The transfer module consensus version has been bumped to version 2.
   - Changing the [parsing function that splits the full denomation into trace path and base denomination]((https://github.com/cosmos/ibc-go/pull/1730)) to use the channel ID (instead of the port ID `transfer`) as the reference.
 - Almost completed all the issues for the [02-client refactor](https://github.com/orgs/cosmos/projects/7/views/14). There are a few issues in review and a couple of issues that still need to done next iteration.
