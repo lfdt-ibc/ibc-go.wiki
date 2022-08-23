@@ -1,4 +1,36 @@
-_The engineering team at Interchain GmbH shares on a bi-weekly basis, on the last day of their 2-week iterations, an update on the progress of the work, the decisions made and the short-term plans with respect to the development of ibc-go._
+_The engineering team at Interchain GmbH shares on a bi-weekly basis, on the last **and** the first day of their 2-week iterations, an update on the progress of the work, the decisions made and the short-term plans with respect to the development of ibc-go._
+
+---
+
+_August 22nd, 20222_
+
+We have started iteration 17 today and we are going to:
+
+Finish the QA for v5.0.0 and tag at least the first release candidate. Follow the progress on the [v5.0.0 milestone](https://github.com/cosmos/ibc-go/milestone/33).
+
+Work on ICA improvements. We have decided to prioritize this work over 02-client refactor and channel upgradability for a few reasons:
+
+  - We have received a lot of feedback regarding interchain accounts and, even though interchain ccounts was released with ibc-go [v3.0.0 in March](https://github.com/cosmos/ibc-go/releases/tag/v3.0.0), adoption has been slow (i.e. there is still not a controller chain in the Cosmos ecosystem). One reason has to do with the fact that v3.0.0 did not ship with a custom authentication module. We developed one for demo purposes in the [cosmos/interchain-accounts-demo repository](https://github.com/cosmos/interchain-accounts-demo), but it turns out that teams were copying the code or importing it directly, and since that module is **not** production ready, we have decided to move it to ibc-go and release it with all the guarantees. 
+  - With the release of Cosmos SDK v0.46 the new design of `x/gov` and `x/group` allow for arbitrary message passing via the Cosmos SDK's `MsgServiceRouter`. When a proposal is accepted it allows the state machine to execute an arbitrary number of `sdk.Msg`s. Since this functionality has been introduced it has become clear that `x/gov` and `x/group` act as authentication modules with respect to interchain accounts integration.
+
+This improvement will, at a high level, consist of:
+
+- Introducing a new `MsgServer` to `27-interchain-accounts/controller` and incrementally move towards deprecation of public APIs ([`RegisterInterchainAccount`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/apps/27-interchain-accounts/controller/keeper/account.go#L19) and [`SendTx`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/apps/27-interchain-accounts/controller/keeper/relay.go#L18)). This allows for existing app developers to simply change their code from a public API call to message passing.
+- Adding CLI commands to route new `MsgRegisterAccount` and `MsgSendTx` to the `27-interchain-accounts` message server.
+
+Please follow the progress on the work for this improvement on the [`v5.1.0` milestone](https://github.com/cosmos/ibc-go/milestone/35) and on the [project board](https://github.com/orgs/cosmos/projects/7/views/23).
+
+The work on 02-client refactor will continue possibly in the next iteration.
+
+---
+
+_August 19th, 20222_
+
+Iteration 15 is ending today and we have:
+
+- Tagged the final [`v4.0.0`](https://github.com/cosmos/ibc-go/releases/tag/v4.0.0) release with Fee Middleware.
+- Tagged a couple of new minor releases:[`v3.2.0`](https://github.com/cosmos/ibc-go/releases/edit/v3.2.0) an [`v2.4.0`] https://github.com/cosmos/ibc-go/releases/tag/v2.4.0.
+- Automated a large number of e2e tests for the QA for [v5](https://github.com/cosmos/ibc-go/issues/1800). These tests will be used from now on the QA phase of our releases and will save us a lot of time doing manual testing. This is a huge achievement!
 
 ---
 
@@ -26,7 +58,7 @@ _July 22th, 20222_
 
 Iteration 14 has ended today and we have:
 
-- Finished the remaining issues that required code changes for [`v4.0.0`](https://github.com/cosmos/ibc-go/milestone/26), mainly:
+- Finished the remaining issues that required code changes for [v4.0.0](https://github.com/cosmos/ibc-go/milestone/26), mainly:
   - Adding a [migration](https://github.com/cosmos/ibc-go/pull/1680) to fix any malformed trace path information that could have been generated as a result of transfering tokens whose base denomination contains slashes to a receiving chain that had not upgraded to adding support for it. The transfer module consensus version has been bumped to version 2.
   - Changing the [parsing function that splits the full denomation into trace path and base denomination]((https://github.com/cosmos/ibc-go/pull/1730)) to use the channel ID (instead of the port ID `transfer`) as the reference.
 - Almost completed all the issues for the [02-client refactor](https://github.com/orgs/cosmos/projects/7/views/14). There are a few issues in review and a couple of issues that still need to done next iteration.
