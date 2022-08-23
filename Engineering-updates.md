@@ -4,11 +4,15 @@ _The engineering team at Interchain GmbH shares on a bi-weekly basis, on the las
 
 _August 22nd, 20222_
 
-We have started iteration 17 today and we are going to:
+We have started iteration 17 today and we have 2 main themes for this iteration:
 
-Finish the QA for v5.0.0 and tag at least the first release candidate. Follow the progress on the [v5.0.0 milestone](https://github.com/cosmos/ibc-go/milestone/33).
+### v5.0.0
 
-Work on ICA improvements. We have decided to prioritize this work over 02-client refactor and channel upgradability for a few reasons:
+We are going to finish the QA for v5.0.0 and tag at least the first release candidate. Follow the progress on the [v5.0.0 milestone](https://github.com/cosmos/ibc-go/milestone/33).
+
+### Interchain accounts improvements
+
+We are going to work on ICA improvements. We have decided to prioritize this work over 02-client refactor and channel upgradability for a few reasons:
 
   - We have received a lot of feedback regarding interchain accounts and, even though interchain ccounts was released with ibc-go [v3.0.0 in March](https://github.com/cosmos/ibc-go/releases/tag/v3.0.0), adoption has been slow (i.e. there is still not a controller chain in the Cosmos ecosystem). One reason has to do with the fact that v3.0.0 did not ship with a custom authentication module. We developed one for demo purposes in the [cosmos/interchain-accounts-demo repository](https://github.com/cosmos/interchain-accounts-demo), but it turns out that teams were copying the code or importing it directly, and since that module is **not** production ready, we have decided to move it to ibc-go and release it with all the guarantees. 
   - With the release of Cosmos SDK v0.46 the new design of `x/gov` and `x/group` allow for arbitrary message passing via the Cosmos SDK's `MsgServiceRouter`. When a proposal is accepted it allows the state machine to execute an arbitrary number of `sdk.Msg`s. Since this functionality has been introduced it has become clear that `x/gov` and `x/group` act as authentication modules with respect to interchain accounts integration.
