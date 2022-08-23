@@ -33,7 +33,7 @@ _August 19th, 20222_
 Iteration 15 is ending today and we have:
 
 - Tagged the final [`v4.0.0`](https://github.com/cosmos/ibc-go/releases/tag/v4.0.0) release with Fee Middleware.
-- Tagged a couple of new minor releases:[`v3.2.0`](https://github.com/cosmos/ibc-go/releases/edit/v3.2.0) an [`v2.4.0`] https://github.com/cosmos/ibc-go/releases/tag/v2.4.0.
+- Tagged a couple of new minor releases:[`v3.2.0`](https://github.com/cosmos/ibc-go/releases/edit/v3.2.0) an [`v2.4.0`](https://github.com/cosmos/ibc-go/releases/tag/v2.4.0).
 - Automated a large number of e2e tests for the QA for [v5](https://github.com/cosmos/ibc-go/issues/1800). These tests will be used from now on the QA phase of our releases and will save us a lot of time doing manual testing. This is a huge achievement!
 
 ---
