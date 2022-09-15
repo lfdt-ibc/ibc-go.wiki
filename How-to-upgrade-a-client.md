@@ -622,7 +622,7 @@ SUCCESS [
 We use ibc-go's REST interface to check the client state for `chain1` on `chain2` by simply entering
 `http://localhost:27011/ibc/core/client/v1/client_states/07-tendermint-0` on the browser address bar:
 
-```
+```json
 {
   "client_state": {
     "@type": "/ibc.lightclients.tendermint.v1.ClientState",
