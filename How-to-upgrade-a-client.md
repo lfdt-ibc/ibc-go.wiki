@@ -716,7 +716,9 @@ app.UpgradeKeeper.SetUpgradeHandler("increase-unbonding-period",
 
 We swap the binary for `chain1` and restart:
 
+```
 [90m9:03PM[0m [32mINF[0m applying upgrade "increase-unbonding-period" at height: 200
+```
 
 The upgrade has concluded and `chain1` is running again.
 
