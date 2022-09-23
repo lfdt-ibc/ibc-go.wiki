@@ -138,7 +138,7 @@ SUCCESS CreateClient(
 It's possible to trigger a connection handshake between `chain1` and `chain2` with just executing:
 
 ```
-> ./hermes --config config.toml create connection \
+> hermes --config config.toml create connection \
 --a-chain chain1 \
 --a-client 07-tendermint-0 \
 --b-client 07-tendermint-0
