@@ -1,0 +1,64 @@
+{
+  "jsonrpc": "2.0",
+  "id": -1,
+  "result": {
+    "block_id": {
+      "hash": "18ED11B7C076B55303D39E20394AAD1CD8BE6E16A103ABD2E552CDF3AA94D8D3",
+      "parts": {
+        "total": 1,
+        "hash": "8AECA4B10189D39C423EF28A8D981954A89BDEF237B299116B9E0362F581B400"
+      }
+    },
+    "block": {
+      "header": {
+        "version": {
+          "block": "11"
+        },
+        "chain_id": "chain1",
+        "height": "84",
+        "time": "2022-09-16T20:03:20.260515Z",
+        "last_block_id": {
+          "hash": "C2C7F00AE1D2495BAE6FE23EF3015ACF9520FA8ABBF454F52713EC6E2CC9FC3F",
+          "parts": {
+            "total": 1,
+            "hash": "B9E9F56C14CFDA93CEB183BC044AB6915A0465052425B632AB8F0A73F6920078"
+          }
+        },
+        "last_commit_hash": "4EBCCEAD20633243FB4D5B13900014F0D4628738EBBA6D44B0D274D66D0305E2",
+        "data_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "validators_hash": "94608D913E610F621E6A0F6CFBAA9F62DF3BDF1D7860E26754AD652DCC8A589C",
+        "next_validators_hash": "94608D913E610F621E6A0F6CFBAA9F62DF3BDF1D7860E26754AD652DCC8A589C",
+        "consensus_hash": "048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F",
+        "app_hash": "EC9C071C985A40299A51939EB401A08F32073BFDC6110FFFB52537D3A8176AFA",
+        "last_results_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "evidence_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "proposer_address": "FCA1657D0C3F9A1B205FB8052926211EEC6C51A9"
+      },
+      "data": {
+        "txs": []
+      },
+      "evidence": {
+        "evidence": []
+      },
+      "last_commit": {
+        "height": "83",
+        "round": 0,
+        "block_id": {
+          "hash": "C2C7F00AE1D2495BAE6FE23EF3015ACF9520FA8ABBF454F52713EC6E2CC9FC3F",
+          "parts": {
+            "total": 1,
+            "hash": "B9E9F56C14CFDA93CEB183BC044AB6915A0465052425B632AB8F0A73F6920078"
+          }
+        },
+        "signatures": [
+          {
+            "block_id_flag": 2,
+            "validator_address": "FCA1657D0C3F9A1B205FB8052926211EEC6C51A9",
+            "timestamp": "2022-09-16T20:03:20.260515Z",
+            "signature": "ILX71fkRoAXM6J2sp//Ey/HmmAfIAQ/JYAAR9ADRipLl1LsvTWR7q7aYycU/b8MuOta45xIpvEZ61AQ/turPDg=="
+          }
+        ]
+      }
+    }
+  }
+}

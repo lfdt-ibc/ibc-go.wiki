@@ -1,0 +1,64 @@
+{
+  "body":{
+     "messages":[
+        {
+           "@type":"/ibc.core.connection.v1.MsgConnectionOpenInit",
+           "client_id":"07-tendermint-0",
+           "counterparty":{
+              "client_id":"07-tendermint-0",
+              "connection_id":"",
+              "prefix":{
+                 "key_prefix":"aWJj"
+              }
+           },
+           "version":{
+              "identifier":"1",
+              "features":[
+                 "ORDER_ORDERED",
+                 "ORDER_UNORDERED"
+              ]
+           },
+           "delay_period":"0",
+           "signer":"cosmos19enepz3pwxd5dgucq2qp2r8l5ynm90gptf52nv"
+        }
+     ],
+     "memo":"hermes 1.0.0+ed4dd8c (https://hermes.informal.systems)",
+     "timeout_height":"0",
+     "extension_options":[
+        
+     ],
+     "non_critical_extension_options":[
+        
+     ]
+  },
+  "auth_info":{
+     "signer_infos":[
+        {
+           "public_key":{
+              "@type":"/cosmos.crypto.secp256k1.PubKey",
+              "key":"AuGyySk5DntaEH7ceFV/0tcrgL0p6N2e1oiShBqqkLgM"
+           },
+           "mode_info":{
+              "single":{
+                 "mode":"SIGN_MODE_DIRECT"
+              }
+           },
+           "sequence":"1"
+        }
+     ],
+     "fee":{
+        "amount":[
+           {
+              "denom":"stake",
+              "amount":"77"
+           }
+        ],
+        "gas_limit":"76780",
+        "payer":"",
+        "granter":""
+     }
+  },
+  "signatures":[
+     "0oD0tXJ7WGdzT1WyBrx+qNpekZyK7P9KsAo68XXV0IVcWpvmiBlERA4zHzcWV8tXGQj/lUtVXwPczHKTcUWVLA=="
+  ]
+}
