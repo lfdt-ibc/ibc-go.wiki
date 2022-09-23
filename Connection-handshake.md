@@ -5,7 +5,9 @@ This document attempts to explore IBC's connection handshake in detail. The goal
 
 Some other useful resources:
 
+- [Transport, Authentication, and Ordering Layer - Connections](https://tutorials.cosmos.network/academy/3-ibc/2-connections.html) in Cosmos Developer Portal.
 - Hermes [ADR 002](https://github.com/informalsystems/ibc-rs/blob/master/docs/architecture/adr-002-ibc-relayer.md).
+
 ### Table of Contents
 
 - [Setup](#setup)
@@ -148,7 +150,7 @@ All the connection handshake logic in hermes happens in the [`handshake` functio
 
 At a high level the process looks like the following:
 
-[![](https://mermaid.ink/img/pako:eNq9VctOwzAQ_BXLF6hUDg1taXOohMqFA3DgcYqELGeTWDR2sDdIVdV_x21ioA9HrgTk5Fg7O-PZXXtFuUqBxtTAew2Sw41guWZlIon9KqZRcFExiYQXTMjB4X4BugTjiY-a_SbmYjZrksTkzuRzJSVwFEo-VCBvpcAm9l4hEPUBmrjgTaSLIabmHCA1hG2oRV4gGQ_8LM9VyhDmCwHSm79RemYIV9KANLUhBi2K1FtwSlA5qqvdA_3gsu7pJam0Utmr2Ag9d5DLXgiGbyWejPpS7AO2uCjMjah1YxDmxtBPtVveJ7308b2AFll7HlvV3O4a9Kv4LrtjP0zpGsayHuuXLtm_7NBkeLSK0W4V0a5c_SajXghkr11CUQftsg_8y-GZjENvg2v-5uPraJeos10cu_9-sazH2mU6CplEZsHO1Onw_2ZwT13HDNq_TOgyZA5PGUMnwD-GLbHPXdqnpRXPRGqfodUmWUKxgBISGttlChmrF5jQRK5tKKtRPS4lpzHqGvq0caR9tWicsYWB9Sc44Fav)](https://mermaid.live/edit#pako:eNq9VctOwzAQ_BXLF6hUDg1taXOohMqFA3DgcYqELGeTWDR2sDdIVdV_x21ioA9HrgTk5Fg7O-PZXXtFuUqBxtTAew2Sw41guWZlIon9KqZRcFExiYQXTMjB4X4BugTjiY-a_SbmYjZrksTkzuRzJSVwFEo-VCBvpcAm9l4hEPUBmrjgTaSLIabmHCA1hG2oRV4gGQ_8LM9VyhDmCwHSm79RemYIV9KANLUhBi2K1FtwSlA5qqvdA_3gsu7pJam0Utmr2Ag9d5DLXgiGbyWejPpS7AO2uCjMjah1YxDmxtBPtVveJ7308b2AFll7HlvV3O4a9Kv4LrtjP0zpGsayHuuXLtm_7NBkeLSK0W4V0a5c_SajXghkr11CUQftsg_8y-GZjENvg2v-5uPraJeos10cu_9-sazH2mU6CplEZsHO1Onw_2ZwT13HDNq_TOgyZA5PGUMnwD-GLbHPXdqnpRXPRGqfodUmWUKxgBISGttlChmrF5jQRK5tKKtRPS4lpzHqGvq0caR9tWicsYWB9Sc44Fav)
+[![](https://mermaid.ink/img/pako:eNq9VctugzAQ_BXLlzZSeoDmQThEqtJLD20PfZyQIssswWqwqW0qRVH-vU4MUUIwhUPDCaydnfHuaNhiKmLAIVbwXQCn8MjISpIs4sg8OZGaUZYTrhFNCePe5XkKMgPlqPftua25m89tkxA9q9VCcA5UM8Ffc-BPnGlb-yI0IPEDElXF-8qqBqmCUoBYIbKnZqtUo4nnZvnIY6JhsWbAnf2t0huFqOAKuCoUUtqgUHEAx0iLimrqu5rUuJp0Tu_PdJ4INaOXmxMdhxZLK-L2iB60w3MpRLJk-yH1xFi-3qjjtFzAEud324RfbsLrtgk307mz3uXGRfcJkiXldcyiVuZUabeIk02OXC3rNiA8PvrXKKls0dDrCjMLOstucG8wbjSFf-Zez-XeYDxoh1tPafPWE1Izb1fUhXnrwP-MkWDSNRcf6JeLr8W9fqt7K_a_Q-zUvUZJg3tn4y5RQQy2mvNsdL2QqKlrSQnzlTCZdUmKPkFRCegXFKUYx8DxEGfmPoTF5re93fePsE4hgwiH5jWGhBRrHeGI70wpKbR423CKQy0LGGI7pPIvj8OErBXsfgHfAL7F)](https://mermaid.live/edit#pako:eNq9VctugzAQ_BXLlzZSeoDmQThEqtJLD20PfZyQIssswWqwqW0qRVH-vU4MUUIwhUPDCaydnfHuaNhiKmLAIVbwXQCn8MjISpIs4sg8OZGaUZYTrhFNCePe5XkKMgPlqPftua25m89tkxA9q9VCcA5UM8Ffc-BPnGlb-yI0IPEDElXF-8qqBqmCUoBYIbKnZqtUo4nnZvnIY6JhsWbAnf2t0huFqOAKuCoUUtqgUHEAx0iLimrqu5rUuJp0Tu_PdJ4INaOXmxMdhxZLK-L2iB60w3MpRLJk-yH1xFi-3qjjtFzAEud324RfbsLrtgk307mz3uXGRfcJkiXldcyiVuZUabeIk02OXC3rNiA8PvrXKKls0dDrCjMLOstucG8wbjSFf-Zez-XeYDxoh1tPafPWE1Izb1fUhXnrwP-MkWDSNRcf6JeLr8W9fqt7K_a_Q-zUvUZJg3tn4y5RQQy2mvNsdL2QqKlrSQnzlTCZdUmKPkFRCegXFKUYx8DxEGfmPoTF5re93fePsE4hgwiH5jWGhBRrHeGI70wpKbR423CKQy0LGGI7pPIvj8OErBXsfgHfAL7F)
 
 ### `ConnectionOpenInit`
 
@@ -357,7 +359,7 @@ It is the connection ID for the connection end on `chain2` in case there exists 
 
 ##### `client_state`
 
-It is the client state for `chain2` that `chain1` has stored. It is retrieved [here](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L999) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain1`. We will see a sample of the client state data in the `proof_client` item a bit further down.
+It is the client state for `chain2` that `chain1` has stored. It is retrieved [here](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L999) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain1`. The query uses the query height (73 in this tutorial). We will see a sample of the client state data in the `proof_client` item a bit further down.
 
 ##### `counterparty` 
 
@@ -380,7 +382,7 @@ It is the [height for the commitment root](https://github.com/informalsystems/ib
 
 ##### `proof_init`
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L383) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to the `ibc` store of `chain1`. This proof is used to verify that `chain1` has stored a connection end with state `STATE_INIT` at a certain height (73 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L383) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to the `ibc` store of `chain1`. This proof is used to verify that `chain1` has stored a connection end with state `STATE_INIT` at the query height (73 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
 
 ```
 path: "store/ibc/key"
@@ -418,7 +420,7 @@ We see that the connection end is in state `STATE_INIT`. The `key_prefix` is the
 
 ##### `proof_client` 
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L421) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain1`. This proof is used to verify that that `chain1` has stored at a certain height (73 in this tutorial) for the light client with client ID `07-tendermint-0` the client state for `chain2`.  We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L421) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain1`. This proof is used to verify that that `chain1` has stored at the query height (73 in this tutorial) for the light client with client ID `07-tendermint-0` the client state for `chain2` (the same client state that is submitted as part of `MsgConnectionOpenTry` in the `client_state` field). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
 
 ```
 path: "store/ibc/key"
@@ -452,7 +454,7 @@ We see that the `latest_height` has a `revision_height` of 72, which means that 
 
 ##### `proof_consensus`
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L435) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L882) to the `ibc` store of `chain1`. This proof is used to verify that `chain1` has stored at a certain height (73 in this tutorial) for the light client with client ID `07-tendermint-0` the consensus state at a given height of `chain2` (72 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query). The `data` query parameter follows the format `clients/{client-id}/consensusStates/{epoch}-{height}`. `epoch` is the revision number (0 in this tutorial) and `height` is the revision height (72 in this tutorial), both retrieved from the `latest_height` field of the client state stored on `chain1`.
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L435) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L882) to the `ibc` store of `chain1`. This proof is used to verify that `chain1` has stored at the query height (73 in this tutorial) for the light client with client ID `07-tendermint-0` the consensus state at the `consensus_height` of `chain2` (72 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query). The `data` query parameter follows the format `clients/{client-id}/consensusStates/{epoch}-{height}`. `epoch` is the revision number (0 in this tutorial) and `height` is the revision height (72 in this tutorial), both retrieved from the `latest_height` field of the client state stored on `chain1`.
 
 ```
 path: "store/ibc/key"
@@ -733,11 +735,11 @@ After the message reaches the [message server](https://github.com/cosmos/ibc-go/
 1. A new connection identifier is generated by [retrieving the next connection sequence from the store](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L76). In this tutorial, the generated connection ID is `connection-0`.
 2. Check to make sure that [the height of `chain2` is greater than the latest height of `chain2` that `chain1` has stored in its `chain2` client state](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L78-L84).
 3. Validate that [the parameters for the client state of `chain2` stored on `chain1` are correct](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L86-L89).
-4. [Construct the expected consensus state and connection end that `chain2` expects `chain1` to have stored in its state](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L91-L94). The expected consensus state is `chain2`'s consensus state at `consensusHeight` (72 in this tutorial); the expected connection end is `chain1`'s connection end created during the `ConnectionOpenInit` step.
+4. [Construct the expected consensus state and connection end that `chain2` expects `chain1` to have stored in its state](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L91-L94). The expected consensus state is `chain2`'s consensus state at `consensusHeight` (72 in this tutorial), which is retrieved by `chain2` self-inspecting its own consensus state; the expected connection end is `chain1`'s connection end created during the `ConnectionOpenInit` step.
 5. [A connection end is created that `chain2` will store in state](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L103-L112).
 6. [Verify against the app hash at height `proofHeight` that `chain1` stored in state the expected connection end](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L114-L120). This verification checks that `chain1` has stored in the path `connections/connection-0` of the `ibc` store the expected connection end with state `STATE_INIT` created during the execution of `MsgConnectionOpenInit`. It does this by computing the merkle root hash using `proofInit` and the expected connection end and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain1`.
 7. [Verify against the app hash at height `proofHeight` that `chain1` stored in state the `clientState` for `chain2`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L122-L125). This verification checks that `chain1` has stored in the path `clients/07-tendermint-0/clientState` of the `ibc` store the `clientState` submitted in `MsgConnectionOpenTry`. It does this by computing the merkle root hash using `proofClient` and the `clientState` and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain1`.
-8. [Verify against the app hash at height `proofHeight` that `chain1` stored in state the consensus state for `chain2`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L127-L132). This verification checks that `chain1` has stored in the path `clients/07-tendermint-0/consensusStates/72` of the `ibc` store the consensus state for `chain2` at height 72. It does this by computing the merkle root hash using `proofConsensus` and the expected consensus state and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain1`.
+8. [Verify against the app hash at height `proofHeight` that `chain1` stored in state the consensus state for `chain2`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L127-L132). This verification checks that `chain1` has stored in the path `clients/07-tendermint-0/consensusStates/72` of the `ibc` store the consensus state for `chain2` at `consensus_height` (72 in this tutorial). It does this by computing the merkle root hash using `proofConsensus` and the expected consensus state and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain1`.
 9. The connection ID is also [added](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L134-L137) to the set of connections associated with a client (which is stored under key `clients/07-tendermint-0/connections` in this tutorial). And the connection end is [stored](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L139) under the key `connections/connection-0`. 
 10. An [event is emitted](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L146) signalling that the connection open try has finished successfully. From the event information (which can also be found in the field `result.tx_result.log` of the transaction that included `MsgConnectionOpenTry`) it is possible to figure out what connection ID this new connection end has:
 
@@ -888,7 +890,7 @@ It is the [version selected by `chain2`](https://github.com/informalsystems/ibc-
 
 ##### `client_state`
 
-It is the client state for `chain1` that `chain2` has stored. It is retrieved [here](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L1141) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain2`. We will see a sample of the client state data in the `proof_client` item a bit further down.
+It is the client state for `chain1` that `chain2` has stored. It is retrieved [here](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L1141) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain2`. The query uses the query height (85 in this tutorial). We will see a sample of the client state data in the `proof_client` item a bit further down.
 
 ##### `proof_height`
 
@@ -896,7 +898,7 @@ It is the [height for the commitment root](https://github.com/informalsystems/ib
 
 ##### `proof_try`
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L383) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to the `ibc` store of `chain2`. This proof is used to verify that `chain2` has stored a connection end with state `STATE_TRYOPEN` at a certain height (85 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L383) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to the `ibc` store of `chain2`. This proof is used to verify that `chain2` has stored a connection end with state `STATE_TRYOPEN` at the query height (85 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
 
 ```
 path: "store/ibc/key"
@@ -934,7 +936,7 @@ We see that the connection end is in state `STATE_TRYOPEN`. The `key_prefix` is 
 
 ##### `proof_client`
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L421) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain1`. This proof is used to check that `chain2` has stored at a certain height (85 in this tutorial) for the light client with client ID `07-tendermint-0` the client state for `chain1`. We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L421) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L778) to the `ibc` store of `chain1`. This proof is used to check that `chain2` has stored at the query height (85 in this tutorial) for the light client with client ID `07-tendermint-0` the client state for `chain1` (the same client state that is submitted in `MsgConnectionOpenAck` in the `client_state` field). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
 
 ```
 path: "store/ibc/key"
@@ -968,7 +970,7 @@ We see that the `latest_height` has a `revision_height` of 84, which means that 
 
 ##### `proof_consensus`
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L435) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L882) to the `ibc` store of `chain2`. This proof is used to check that `chain2` has stored at a certain height (85 in this tutorial) for the light client with client ID `07-tendermint-0` the consensus state at a given height (84 in this tutorial) of `chain1`. We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query). The `data` query parameter follows the format `clients/{client-id}/consensusStates/{epoch}-{height}`. `epoch` is the revision number (0 in this tutorial) and `height` is the revision height (84 in this tutorial), both retrieved from the `latest_height` field of the client state stored on `chain2`.
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L435) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L882) to the `ibc` store of `chain2`. This proof is used to check that `chain2` has stored at a certain height (85 in this tutorial) for the light client with client ID `07-tendermint-0` the consensus state at the `consensus_height` (84 in this tutorial) of `chain1`. We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query). The `data` query parameter follows the format `clients/{client-id}/consensusStates/{epoch}-{height}`. `epoch` is the revision number (0 in this tutorial) and `height` is the revision height (84 in this tutorial), both retrieved from the `latest_height` field of the client state stored on `chain2`.
 
 ```
 path: "store/ibc/key"
@@ -1242,10 +1244,10 @@ After the message reaches the [message server](https://github.com/cosmos/ibc-go/
 2. [Retrieve the connection end previously stored during execution of `ConnOpenInit` and check that the state is `STATE_INIT`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L176-L188).
 3. [Make sure that the version selected by `chain2` is supported by `chain1`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L190-L196).
 4. Validate that [the parameters for the client state of `chain1` stored on `chain2` are correct](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L198-L201).
-5. [Construct the expected consensus state and connection end that `chain1` expects `chain2` to have stored in its state](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L203-L211). The expected consensus state is `chain1`'s consensus state at `consensusHeight` (84 in this example); the expected connection end is `chain2`'s connection end created during the `ConnectionOpenTry` step.
+5. [Construct the expected consensus state and connection end that `chain1` expects `chain2` to have stored in its state](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L203-L211). The expected consensus state is `chain1`'s consensus state at `consensusHeight` (84 in this example), which is retrieved by `chain1` self-inspecting its own consensus state; the expected connection end is `chain2`'s connection end created during the `ConnectionOpenTry` step.
 6. [Verify against the app hash at height `proofHeight` that `chain2` stored in state the expected connection end](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L213-L219). This verification checks that `chain2` has stored in the path `connections/connection-0` of the `ibc` store the expected connection end with state `STATE_TRY` created during the execution of `MsgConnectionOpenTry`. It does this by computing the merkle root hash using `proofTry` and the expected connection end and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain2`.
 7. [Verify against the app hash at height `proofHeight` that `chain2` stored in state the `clientState` for `chain1`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L221-L224). This verification checks that `chain2` has stored in the path `clients/07-tendermint-0/clientState` of the `ibc` store the `clientState` submitted in `MsgConnectionOpenTry` message at block height `proofHeight` and it does this by computing the merkle root hash using `proofClient` and the `clientState` and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain2`.
-8. [Verify against the app hash at height `proofHeight` that `chain2` stored in state the consensus state for `chain1`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L226-L231). This verification checks that `chain2` has stored in the path `clients/07-tendermint-0/consensusStates/84` of the `ibc` store the consensus state for `chain1` at height 84. It does this by computing the merkle root hash using `proofConsensus` and the expected consensus state and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain2`.
+8. [Verify against the app hash at height `proofHeight` that `chain2` stored in state the consensus state for `chain1`](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L226-L231). This verification checks that `chain2` has stored in the path `clients/07-tendermint-0/consensusStates/84` of the `ibc` store the consensus state for `chain1` at `consensus_height` (84 in this tutorial). It does this by computing the merkle root hash using `proofConsensus` and the expected consensus state and checking that it matches the root hash at `proofHeight` of the consensus state stored for the light client of `chain2`.
 9. [Update the state of the connection end on `chain1` to `STATE_OPEN`, the versions and the counterparty connection ID](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L239-L243).
 10. An [event is emitted](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/handshake.go#L245) signalling that the connection open ack has finished successfully:
 
@@ -1386,7 +1388,7 @@ It is the [connection ID for the connection end on `chain2`](https://github.com/
 
 ##### `proof_ack`
 
-It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L383) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to the `ibc` store of `chain1`. This proof is used to verify that `chain1` has stored a connection end with state `STATE_OPEN` at a certain height (94 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
+It is [obtained](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/endpoint.rs#L383) by performing an [ABCI RPC query](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to the `ibc` store of `chain1`. This proof is used to verify that `chain1` has stored a connection end with state `STATE_OPEN` at the query height (94 in this tutorial). We can make the same ABCI RPC query on the browser by simply using [Tendermint's `/abci_query` REST endpoint](https://docs.tendermint.com/v0.34/rpc/#/ABCI/abci_query):
 
 ```
 path: "store/ibc/key"
@@ -1752,16 +1754,20 @@ sequenceDiagram
     Note over chain1: ConnOpenInit succeeds at height 61
     hermes->>chain1: MsgUpdateClient
     Note over chain1: chain2's consensus state updated to height 72
+    Note over chain1: MsgUpdateClient succeeds at height 73
+    hermes-->>chain1: query chain2's client_state (height 73)
     hermes-->>chain1: query proof_init (height 73)
     hermes-->>chain1: query proof_client (height 73)
     hermes-->>chain1: query proof_consensus (height 73)
     hermes->>chain2: MsgUpdateClient
-    Note over chain2: chain1's consensus state updated to height 74
+    Note over chain2: chain1's consensus state updated to height 7
     hermes->>chain2: MsgConnectionOpenTry
     Note over chain2: Verify proofs against chain1's consensus state at height 74
-    Note over chain2: ConnOpenTry succeeds at height 74
+    Note over chain2: MsgUpdateClient and ConnOpenTry succeed at height 74
     hermes->>chain2: MsgUpdateClient
     Note over chain2: chain1's consensus state updated to height 84
+    Note over chain2: MsgUpdateClient succeeds at height 85
+    hermes-->>chain2: query chain1's client_state (height 85)
     hermes-->>chain2: query proof_try (height 85)
     hermes-->>chain2: query proof_client (height 85)
     hermes-->>chain2: query proof_consensus (height 85)
@@ -1769,13 +1775,13 @@ sequenceDiagram
     Note over chain1: chain2's consensus state updated to height 86
     hermes->>chain1: MsgConnectionOpenAck
     Note over chain1: Verify proofs against chain2's consensus state at height 86
-    Note over chain1: ConnOpenAck succeeds at height 95
+    Note over chain1: MsgUpdateClient and ConnOpenAck succeed at height 95
     hermes-->>chain1: query proof_ack (height 94)
     hermes->>chain2: MsgUpdateClient
     Note over chain2: chain1's consensus state updated to height 95
     hermes->>chain2: MsgConnectionOpenConfirm
     Note over chain2: Verify proof against chain1's consensus state at height 95
-    Note over chain2: ConnOpenConfirmck succeeds at height 95
+    Note over chain2: MsgUpdateClient and ConnOpenConfirmck succeed at height 95
 ```
 
 using [Mermaid](https://mermaid-js.github.io)'s [live editor](https://mermaid.live).
