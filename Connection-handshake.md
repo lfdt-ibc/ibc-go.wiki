@@ -150,7 +150,7 @@ All the connection handshake logic in hermes happens in the [`handshake` functio
 
 At a high level the process looks like the following:
 
-[![](https://mermaid.ink/img/pako:eNq9VV1PgzAU_StNX9RkJqMyF3lYYuaLD-qDH08kpimX0ThabIvJsuy_240PwVGEB8cTNPfcc7j3cNhiJiPAAdbwmYNgcMfpStE0FMheGVWGM55RYRBLKBfe8XkCKgXtqCfFeVFzuVgUTQL0oFdLKQQww6V4ykDcC26K2kdpAMkvUKgq3ldWNUjnjAFEGtE9NV8lBnl-D81rFlEDyzUH4SQopJ5pxKTQIHSukTYWhfIDOEJG1lzTa1eXJlOnzLnfktnQaUevNg0Zhx7vhYbzH_hFPz5TUsbvfD-lsaCCcTysnpcTWQLJsGWQchnesGXMZ26utr9e1MZF-AaKx-Ub2X2t7Kk2bhnNhc5cPVteoCKqPWx1VN5odprenGxopOL6Q3Xnh9btYNJysOd0sO9wFWm7yti7sZjfBh4KOzaw323g_0kTfzY0IG_Zh4uwx8Ck38D-bFCYNQ1sdXQYmHhkSF5QC64GTXxyuqQg_tXQpLBPMVfpkLQYExa1ghFhUUrpCoz5HE9wal-G8sj-vbf73iE2CaQQ4sDeRhDTfG1CHIqdLaW5kc8bwXBgVA4TXIyo_NnjIKZrDbtvzby8jw)](https://mermaid.live/edit#pako:eNq9VV1PgzAU_StNX9RkJqMyF3lYYuaLD-qDH08kpimX0ThabIvJsuy_240PwVGEB8cTNPfcc7j3cNhiJiPAAdbwmYNgcMfpStE0FMheGVWGM55RYRBLKBfe8XkCKgXtqCfFeVFzuVgUTQL0oFdLKQQww6V4ykDcC26K2kdpAMkvUKgq3ldWNUjnjAFEGtE9NV8lBnl-D81rFlEDyzUH4SQopJ5pxKTQIHSukTYWhfIDOEJG1lzTa1eXJlOnzLnfktnQaUevNg0Zhx7vhYbzH_hFPz5TUsbvfD-lsaCCcTysnpcTWQLJsGWQchnesGXMZ26utr9e1MZF-AaKx-Ub2X2t7Kk2bhnNhc5cPVteoCKqPWx1VN5odprenGxopOL6Q3Xnh9btYNJysOd0sO9wFWm7yti7sZjfBh4KOzaw323g_0kTfzY0IG_Zh4uwx8Ck38D-bFCYNQ1sdXQYmHhkSF5QC64GTXxyuqQg_tXQpLBPMVfpkLQYExa1ghFhUUrpCoz5HE9wal-G8sj-vbf73iE2CaQQ4sDeRhDTfG1CHIqdLaW5kc8bwXBgVA4TXIyo_NnjIKZrDbtvzby8jw)
+[![](https://mermaid.ink/img/pako:eNq9VstOwzAQ_BXLF0AqEjEpFTkgoXLhABx4nCIhy9m0Fo0dbAepqvrvuM2DhMbBOdCcktXO7qx3MvIGM5kAjrCGzwIEgztOF4pmsUD2yakynPGcCoPYknIRHMaXoDLQjnxSxpniNk5XaC6FAGa4FE85iHvBTZlQFjm_uSm7ROhBL1y5j9IAkl-gUJ28y6xzkC4YA0g0ojtufLE0KAgrHiCSQUIvau3m85on1MB8xUE4mZRDn2jEpNAgdKGRNhaFij04QUY2pC6uXFXanXrnmYUdmi2edolq3aKxr_Fecjj9gZ8N43MlZfrOd8c5FlR2HA9rzsuJrIDEbxmkWkbgt4zZ1N3LoZHDhm-geFpNZPe1sFFt3DTaC526ana0QEXSiN3yqLXRrnRx7Sf1W_ZxtNMlNak_xuv9dfulTjpSD5xSDx3yI135Gfs2FvNb6b6wQ6WH_Ur_H9sJp76W20jksOGA0smw0sOpl-u1lW559CidBJ6mbr9SrjIfF6K2U70VEpLj-Q8JL339pzPOsAeNsaCGwQgLqqj02dBs1iwHT3Bmp6I8sdeMzS4cY7OEDGIc2dcEUlqsTIxjsbWptDDyeS0YjowqYILLs6puJThK6UrD9huzCfaf)](https://mermaid.live/edit#pako:eNq9VstOwzAQ_BXLF0AqEjEpFTkgoXLhABx4nCIhy9m0Fo0dbAepqvrvuM2DhMbBOdCcktXO7qx3MvIGM5kAjrCGzwIEgztOF4pmsUD2yakynPGcCoPYknIRHMaXoDLQjnxSxpniNk5XaC6FAGa4FE85iHvBTZlQFjm_uSm7ROhBL1y5j9IAkl-gUJ28y6xzkC4YA0g0ojtufLE0KAgrHiCSQUIvau3m85on1MB8xUE4mZRDn2jEpNAgdKGRNhaFij04QUY2pC6uXFXanXrnmYUdmi2edolq3aKxr_Fecjj9gZ8N43MlZfrOd8c5FlR2HA9rzsuJrIDEbxmkWkbgt4zZ1N3LoZHDhm-geFpNZPe1sFFt3DTaC526ana0QEXSiN3yqLXRrnRx7Sf1W_ZxtNMlNak_xuv9dfulTjpSD5xSDx3yI135Gfs2FvNb6b6wQ6WH_Ur_H9sJp76W20jksOGA0smw0sOpl-u1lW559CidBJ6mbr9SrjIfF6K2U70VEpLj-Q8JL339pzPOsAeNsaCGwQgLqqj02dBs1iwHT3Bmp6I8sdeMzS4cY7OEDGIc2dcEUlqsTIxjsbWptDDyeS0YjowqYILLs6puJThK6UrD9huzCfaf)
 
 ### `ConnectionOpenInit`
 
@@ -1749,8 +1749,11 @@ sequenceDiagram
     participant chain1
     participant hermes
     participant chain2
+    critical ConnectionOpenInit
     hermes->>chain1: MsgConnectionOpenInit
     Note over chain1: ConnOpenInit succeeds at height 142
+    end
+    critical ConnectionOpenTry
     hermes->>chain1: MsgUpdateClient
     Note over chain1: chain2's consensus state updated to height 106
     Note over chain1: UpdateClient succeeds at height 174
@@ -1763,6 +1766,8 @@ sequenceDiagram
     hermes->>chain2: MsgConnectionOpenTry
     Note over chain2: Verify proofs against chain1's consensus state at height 175
     Note over chain2: UpdateClient and ConnOpenTry succeed at height 109
+    end
+    critical ConnectionOpenAck
     hermes->>chain2: MsgUpdateClient
     Note over chain2: chain1's consensus state updated to height 209
     Note over chain2: UpdateClient succeeds at height 144
@@ -1775,12 +1780,15 @@ sequenceDiagram
     hermes->>chain1: MsgConnectionOpenAck
     Note over chain1: Verify proofs against chain2's consensus state at height 145
     Note over chain1: UpdateClient and ConnOpenAck succeed at height 212
+    end
+    critical ConnectionOpenConfirm
     hermes-->>chain1: query proof_ack (height 242)
     hermes->>chain2: MsgUpdateClient
     Note over chain2: chain1's consensus state updated to height 243
     hermes->>chain2: MsgConnectionOpenConfirm
     Note over chain2: Verify proof against chain1's consensus state at height 243
     Note over chain2: UpdateClient and ConnOpenConfirm succeed at height 177
+    end
 ```
 
 using [Mermaid](https://mermaid-js.github.io)'s [live editor](https://mermaid.live).
