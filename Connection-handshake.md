@@ -357,7 +357,7 @@ it is the client ID of the light client on `chain2` (`07-tendermint-0` in this t
 
 It is the connection ID for the connection end on `chain2` in case there exists a connection already in state `STATE_INIT`. The way [hermes figures this out](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L953) is by [sending a query request](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/chain/cosmos.rs#L987) to [ibc-go's gRPC query endpoint for a single connection](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/core/03-connection/keeper/grpc_query.go#L21). This query returns the connection end on `chain1`, which includes the `counterparty` information with its respective `connection_id` (for `chain2`). In this tutorial the `previous_connection_id` is empty, since there is no connection on `chain2` in state `STATE_INIT` and therefore there is no connection end on `chain2`.
 
-> Note: [This field is now unused. Crossing hellos are no longer supported in core IBC.](this field is unused. Crossing hellos are no longer supported in core IBC.)
+> Note: [This field is now unused. Crossing hellos are no longer supported in core IBC.](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/connection/v1/tx.proto#L52-L53)
 
 ##### `client_state`
 
