@@ -2,6 +2,18 @@ _The engineering team at Interchain GmbH shares on a bi-weekly basis, on the las
 
 ---
 
+_September 19th, 20222_
+
+In iteration 20 we are continuing with the work on ICA improvements and we are planning to tag `v6.0.0-alpha1`. We are also planning to tag the final release of `v5.0.0`.
+
+---
+
+_September 16th, 20222_
+
+In iteration 19 we have been working mostly on the ICA improvements feature that will be released as `v6.0.0` (see the [milestone](https://github.com/cosmos/ibc-go/milestone/35) or [project board](https://github.com/orgs/cosmos/projects/7/views/23).
+
+---
+
 _September 5th, 20222_
 
 In iteration 19 we are going to focus on ICA improvements. Initially we thought we could release these changes in a new minor version of the v5 release line (i.e. `v5.1.0`), but while working on the feature we had to make some API breaking changes (see this [PR](https://github.com/cosmos/ibc-go/pull/2133) for details), so we will release this instead as `v6.0.0`. That means the 02-client refactor work will be released as `v7.0.0`. During this iteration we will do a first internal audit of the changes. Follow the progress on the [milestone](https://github.com/cosmos/ibc-go/milestone/35) or [project board](https://github.com/orgs/cosmos/projects/7/views/23).
