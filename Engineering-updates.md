@@ -2,6 +2,23 @@ _The engineering team at Interchain GmbH shares on a bi-weekly basis, on the las
 
 ---
 
+_September 30th, 20222_
+
+In iteration 20 we made a lot of progress on ICA improvements, which resulted in the first pre-release for v6.0.0. We tagged several releases:
+
+- [`v3.3.0`](https://github.com/cosmos/ibc-go/releases/tag/v3.3.0) and [`v4.1.0`](https://github.com/cosmos/ibc-go/releases/tag/v4.1.0) contain both a fix for a security vulnerability in the ICS-27 host submodule. Because of this vulnerability we decided to discontinue the `v3.0.x`, `v3.1.x`, `v3.2.x` and `v4.0.x` release lines.
+- [`v5.0.0`](https://github.com/cosmos/ibc-go/releases/tag/v5.0.0) with the upgrade to Cosmos SDK v0.46.1.
+- [`v6.0.0-alpha1`](https://github.com/cosmos/ibc-go/releases/tag/v6.0.0-alpha1) with ICA improvements.
+
+For v6.0.0 we have decided to include several more changes besides the improvements for ICA (see the [milestone](https://github.com/cosmos/ibc-go/milestone/35) for more details). These are:
+
+- Adding a `metadata` field to `FungibleTokenPacketData`.
+- [Making `SendTransfer` method private](https://github.com/cosmos/ibc-go/issues/1918).
+- [Including the packet sequence in `MsgTransferResponse`](https://github.com/cosmos/ibc-go/issues/1969).
+- [Improving the `SendPacket` interface](https://github.com/cosmos/ibc-go/issues/1395).
+
+---
+
 _September 19th, 20222_
 
 In iteration 20 we are continuing with the work on ICA improvements and we are planning to tag `v6.0.0-alpha1`. We are also planning to tag the final release of `v5.0.0`.
