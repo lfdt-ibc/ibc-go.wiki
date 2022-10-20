@@ -1,14 +1,14 @@
 This document outlines the setup of an e2e local environment and the sample usage of the fee middleware module applied to ICS20 fungible token transfers. The fee middleware module exposes two different ways to pay fees for relaying IBC packets:
 
-- using the [`MsgPayPacketFeeAsync`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L71-L82) message, which enables the payment of fees for a packet at a specified sequence;
-- and using the [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message, which enables the payment of fees for a packet at the next sequence send and should be combined with the message that will be paid for. 
+- using the [`MsgPayPacketFeeAsync`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L98-L109) message, which enables the payment of fees for a packet at a specified sequence;
+- and using the [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L76-L93) message, which enables the payment of fees for a packet at the next sequence send and should be combined with the message that will be paid for. 
 
 The use of both methods will be demonstrated in this guide.
 
 The IBC packet flow has two different branches:
 
-- one that involves 2 transactions: one for the submission of the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) message on the destination chain, and another one for the submission of the [`MsgAcknowledgement`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L228-L239) message on the source chain;
-- and another one that involves only the submission of the [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L187-L205) message on the source chain.
+- one that involves 2 transactions: one for the submission of the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L167-L177) message on the destination chain, and another one for the submission of the [`MsgAcknowledgement`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L227-L238) message on the source chain;
+- and another one that involves only the submission of the [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L186-L197) message on the source chain.
 
 All these three messages can be submitted by different relayer processes and ICS29 allows to specify separate fees that will be paid out to the relayer addresses for submitting each of them. Fees that are not paid out (either the fee for `MsgTimeout` or the fees for `MsgRecvPacket` and `MsgAcknowledgement`) will be reimbursed to the paying account.
 
@@ -148,7 +148,7 @@ pagination:
 
 There is only one channel between these two chains, and we can see that the version string in both ends of the channel is `{"fee_version":"ics29-1","app_version":"ics20-1"}`, which is what we expected.
 
-As part of the fee middleware feature we have added some new queries, availabe both as [CLI commands](https://github.com/cosmos/ibc-go/blob/main/modules/apps/29-fee/client/cli/query.go) and as [gRPC endpoints](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/query.proto#L16-L67). In this guide we will make use of the CLI commands. We will show usage of all these queries along this guide.
+As part of the fee middleware feature we have added some new queries, availabe both as [CLI commands](https://github.com/cosmos/ibc-go/blob/v4.0.0/modules/apps/29-fee/client/cli/query.go) and as [gRPC endpoints](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/query.proto#L15-L72). In this guide we will make use of the CLI commands. We will show usage of all these queries along this guide.
 
 We can query which channels on both chains have fee enabled:
 
@@ -186,7 +186,7 @@ Unsurprisingly, both ends of the channel have fee enabled.
 
 ### Register the counterparty payee
 
-All incentivization fees are paid to accounts on the chain from where the IBC packets originate. To ensure that the relayer that delivers the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on the destination chain is correctly compensated, the counterparty payee address (i.e. the account address of the relayer on the source chain) needs to be registered on the destination chain. Throughout this guide the source chain is `test-1` and the destination chain is `test-2`, therefore we need to register the account address of the relayer on chain `test-1` (`RLY_1`) on chain `test-2` (where the relayer has the account address `RLY_2`):
+All incentivization fees are paid to accounts on the chain from where the IBC packets originate. To ensure that the relayer that delivers the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L167-L177) on the destination chain is correctly compensated, the counterparty payee address (i.e. the account address of the relayer on the source chain) needs to be registered on the destination chain. Throughout this guide the source chain is `test-1` and the destination chain is `test-2`, therefore we need to register the account address of the relayer on chain `test-1` (`RLY_1`) on chain `test-2` (where the relayer has the account address `RLY_2`):
 
 ```
 simd tx ibc-fee register-counterparty-payee transfer channel-0 $RLY_2 $RLY_1 \
@@ -204,11 +204,11 @@ Once the above command succeeds, then we can verify which counterparty payee is 
 counterparty_address: cosmos1mjk79fjjgpplak5wq838w0yd982gzkyfrk07am
 ```
 
-We see that the counterparty payee address matches what we expected (i.e. the `RLY_1` address). In this guide we are going to send only packets from chain `test-1` to chain `test-2`, so we only need to register the counterparty payee on chain `test-2`. In real life circumstances relayers relay packets on both directions (i.e. from chain `test-1` to `test-2` and also viceversa), and thus relayers should register as well on chain `test-1` the counterparty payee address to be compensated for delivering the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) on chain `test-1`.
+We see that the counterparty payee address matches what we expected (i.e. the `RLY_1` address). In this guide we are going to send only packets from chain `test-1` to chain `test-2`, so we only need to register the counterparty payee on chain `test-2`. In real life circumstances relayers relay packets on both directions (i.e. from chain `test-1` to `test-2` and also viceversa), and thus relayers should register as well on chain `test-1` the counterparty payee address to be compensated for delivering the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L167-L177) on chain `test-1`.
 
 ## Asynchronous incentivization of a fungible token transfer
 
-In this section we are going to pay fees using the asynchronous method, i.e. using [`MsgPayPacketFeeAsync`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L71-L82) to pay for a packet at a specified sequence. The asynchronous incentivization method is meant to incentivize packets that have already been submitted on the source chain and are still waiting to be relayed. Please note that this method is **NOT** meant to incentivize packets that will be submitted in the future (since it is not reliable to try to predict the packet sequence). In fact, ibc-go will not allow this and will reject the transaction.
+In this section we are going to pay fees using the asynchronous method, i.e. using [`MsgPayPacketFeeAsync`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L98-L109) to pay for a packet at a specified sequence. The asynchronous incentivization method is meant to incentivize packets that have already been submitted on the source chain and are still waiting to be relayed. Please note that this method is **NOT** meant to incentivize packets that will be submitted in the future (since it is not reliable to try to predict the packet sequence). In fact, ibc-go will not allow this and will reject the transaction.
 
 Fees for a packet can be paid paid by one or more parties. We will see an example of both in the coming sections.
 
@@ -620,7 +620,7 @@ incentivized_packet:
     sequence: "2"
 ```
 
-We can also use different queries to retrieve the total amount escrowed for the different messages. For [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178):
+We can also use different queries to retrieve the total amount escrowed for the different messages. For [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L167-L177):
 
 ```yaml
 > simd q ibc-fee total-recv-fees transfer channel-0 2 --node http://localhost:16657
@@ -629,7 +629,7 @@ recv_fees:
   denom: stake
 ```
 
-For [`MsgAcknowledgement`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L228-L239):
+For [`MsgAcknowledgement`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L227-L238):
 
 ```yaml
 > simd q ibc-fee total-ack-fees transfer channel-0 2 --node http://localhost:16657
@@ -638,7 +638,7 @@ ack_fees:
   denom: stake
 ```
 
-For [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L187-L205):
+For [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L186-L197):
 
 ```yaml
 > simd q ibc-fee total-timeout-fees transfer channel-0 2 --node http://localhost:16657
@@ -692,11 +692,11 @@ pagination:
   total: "0"
 ```
 
-And we can verify that only an amout of `10stake` has been deducted from the balances of `WALLET_1` and `WALLET_2` comparing to the balances that they had before the IBC packet was submitted and the fees escrowed. And at the same time, the relayer account `RLY_1` should have gained `20stake` from submitting [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L187-L205) on chain `test-1`.
+And we can verify that only an amout of `10stake` has been deducted from the balances of `WALLET_1` and `WALLET_2` comparing to the balances that they had before the IBC packet was submitted and the fees escrowed. And at the same time, the relayer account `RLY_1` should have gained `20stake` from submitting [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L186-L197) on chain `test-1`.
 
 ## Synchronous incentivization of a fungible token transfer
 
-In this section we are going to pay fees using the synchronous method, i.e. using [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) to incentivize the IBC packet contained in the same transaction.
+In this section we are going to pay fees using the synchronous method, i.e. using [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L76-L93) to incentivize the IBC packet contained in the same transaction.
 
 Similarly as with the asynchronous method, fees for a packet can be paid by one or more parties. We will see an example of both in the coming sections.
 
@@ -729,7 +729,7 @@ simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
 --generate-only > transfer.json
 ```
 
-Then we prepend a [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66), sign the transaction and broadcast it. Please note that `jq` is used to manipulate the transaction JSON file, making it a multi-message transaction. In practice, this multi-message transaction would be built using a gRPC or web client, for example, a web-based wallet application could fulfill this role. Note also that the `signer` field uses the address of `WALLET_1`.
+Then we prepend a [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L76-L93), sign the transaction and broadcast it. Please note that `jq` is used to manipulate the transaction JSON file, making it a multi-message transaction. In practice, this multi-message transaction would be built using a gRPC or web client, for example, a web-based wallet application could fulfill this role. Note also that the `signer` field uses the address of `WALLET_1`.
 
 `
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" }] + .' transfer.json > incentivized_transfer.json
@@ -812,7 +812,7 @@ pagination:
   total: "0"
 ```
 
-An amount of `1075stake` has been deducted, which is what we expected: `1000stake` have been transfered to `WALLET_3` and `75stake` have been paid othe receive and acknowledgment fees. The timeout fee has been refunded to `WALLET_1` and the relayer address `RLY_1` should have gained `75stake` for submitting the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L168-L178) and the [`MsgAcknowledgement`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L228-L239) messages.
+An amount of `1075stake` has been deducted, which is what we expected: `1000stake` have been transfered to `WALLET_3` and `75stake` have been paid othe receive and acknowledgment fees. The timeout fee has been refunded to `WALLET_1` and the relayer address `RLY_1` should have gained `75stake` for submitting the [`MsgRecvPacket`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L167-L177) and the [`MsgAcknowledgement`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L227-L238) messages.
 
 ### Multi-message transaction with multiple `MsgPayPacketFee` messages - timeout scenario
 
@@ -854,13 +854,13 @@ simd tx ibc-transfer transfer transfer channel-0 $WALLET_3 1000stake \
 --generate-only > transfer.json
 ```
 
-Using again `jq` we are going to prepend this time two [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) messages to the transaction JSON file, making it a multi-message transaction:
+Using again `jq` we are going to prepend this time two [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L76-L93) messages to the transaction JSON file, making it a multi-message transaction:
 
 `
 jq '.body.messages |= [{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos1m9l358xunhhwds0568za49mzhvuxx9uxre5tud" },{"@type":"/ibc.applications.fee.v1.MsgPayPacketFee","fee": {"recv_fee": [{"denom": "stake", "amount": "50"}], "ack_fee": [{"denom": "stake", "amount": "25"}], "timeout_fee": [{"denom": "stake", "amount": "10"}]}, "source_port_id": "transfer", "source_channel_id": "channel-0", "signer": "cosmos10h9stc5v6ntgeygf5xf945njqq5h32r53uquvw" }] + .' transfer.json > incentivized_transfer.json
 `
 
-The signer of the first [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/ffee/v1/tx.proto#L49-L66) message is the address of `WALLET_1` and the signer of the second [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/applications/fee/v1/tx.proto#L49-L66) message is the address of `WALLET_2`.
+The signer of the first [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L76-L93) message is the address of `WALLET_1` and the signer of the second [`MsgPayPacketFee`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/applications/fee/v1/tx.proto#L76-L93) message is the address of `WALLET_2`.
 
 Now we need to sign the transaction, and since we need to sign it with both `WALLET_1` and `WALLET_2` accounts, we need to use the flag `--sign-mode amino-json`. The first signer (`WALLET_1`) will sign the unsigned transaction file (`incentivized_transfer.json`), but the second signer (`WALLET_2`) will sign the file signed by previous signer (`signed_wallet1.json`):
 
@@ -990,4 +990,4 @@ pagination:
   total: "0"
 ```
 
-And we can verify that only an amout of `10stake` has been deducted from the balances of `WALLET_1` and `WALLET_2` comparing to the balances that they had before the IBC packet was submitted and the fees escrowed. The other fees have been refunded, as well as the `1000stake` that `WALLET_1` intended to transfer to `WALLET_3`. And at the same time, the relayer account `RLY_1` should have gained `20stake` for submitting the [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/main/proto/ibc/core/channel/v1/tx.proto#L187-L205) on chain `test-1`.
+And we can verify that only an amout of `10stake` has been deducted from the balances of `WALLET_1` and `WALLET_2` comparing to the balances that they had before the IBC packet was submitted and the fees escrowed. The other fees have been refunded, as well as the `1000stake` that `WALLET_1` intended to transfer to `WALLET_3`. And at the same time, the relayer account `RLY_1` should have gained `20stake` for submitting the [`MsgTimeout`](https://github.com/cosmos/ibc-go/blob/v4.0.0/proto/ibc/core/channel/v1/tx.proto#L186-L197) on chain `test-1`.
