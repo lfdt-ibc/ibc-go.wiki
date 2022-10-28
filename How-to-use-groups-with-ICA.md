@@ -27,8 +27,40 @@ Based on your own situation, you might need to adjust the parameters or commands
 
 ## Step 1: create a connection between `chain1` and `chain2`
 
+We create a connection using hermes:
+
 ```
 > hermes --config config.toml create connection --a-chain chain1 --b-chain chain2 
+```
+
+And we can query on `chain1` the connections:
+
+```
+> simd q ibc connection connections --node http://localhost:27000
+```
+
+```yaml
+connections:
+- client_id: 07-tendermint-0
+  counterparty:
+    client_id: 07-tendermint-0
+    connection_id: connection-0
+    prefix:
+      key_prefix: aWJj
+  delay_period: "0"
+  id: connection-0
+  state: STATE_OPEN
+  versions:
+  - features:
+    - ORDER_ORDERED
+    - ORDER_UNORDERED
+    identifier: "1"
+height:
+  revision_height: "2224"
+  revision_number: "0"
+pagination:
+  next_key: null
+  total: "0"
 ```
 
 ## Step 2: create a group
