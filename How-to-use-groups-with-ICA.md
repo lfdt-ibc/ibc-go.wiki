@@ -141,7 +141,7 @@ The group policy address is `cosmos1afk9zr2hn2jsac63h4hm60vl9z3e5u69gndzf7c99cqg
 
 ## Step 4: submit proposal for `MsgRegisterInterchainAccount`
 
-We submit a proposal with a `MsgRegisterInterchainAccount`:
+We submit a proposal with a [`MsgRegisterInterchainAccount`](https://github.com/cosmos/ibc-go/blob/release/v6.0.x/proto/ibc/applications/interchain_accounts/controller/v1/tx.proto#L18-L26):
 
 ```
 > simd tx group submit-proposal proposal_register.json \
@@ -374,7 +374,7 @@ First we generate the interchain account packet data for `MsgSend`. Run on `chai
 {"type":"TYPE_EXECUTE_TX","data":"CqUBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEoQBCkFjb3Ntb3MxOXlmeGxucHIzamh5NHR6ejI5NGY0ZzR0dnI1OTBhN2ZqMzlxNnVtZHJhZDQweXZsbnd6c3NzeTBmdRItY29zbW9zMTZkOHA1dzJuOW5mcW16cG41MmFsN3NuYW53dzI4MjhlejZmbWF2GhAKCXNhbW9sZWFucxIDMTAw","memo":""}
 ```
 
-We submit the proposal on `chain1`:
+We submit the proposal on `chain1` with a [`MsgSendTx`](https://github.com/cosmos/ibc-go/blob/release/v6.0.x/proto/ibc/applications/interchain_accounts/controller/v1/tx.proto#L33-L45):
 
 ```
 > simd tx group submit-proposal proposal_send.json \
