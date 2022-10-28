@@ -2,9 +2,43 @@ _The engineering team at Interchain GmbH shares on a bi-weekly basis, on the las
 
 ---
 
+_October 28th, 2022_
+
+In iteration 21 we have tagged a few releases: 
+
+- [`v2.4.2`](https://github.com/cosmos/ibc-go/releases/tag/v2.4.2) with Cosmos SDK v0.45.10.
+- [`v3.3.1`](https://github.com/cosmos/ibc-go/releases/tag/v3.3.1) with Cosmos SDK v0.45.10.
+- [`v4.1.1`](https://github.com/cosmos/ibc-go/releases/tag/v4.1.1) with Cosmos SDK v0.45.10.
+- [`v5.0.1`](https://github.com/cosmos/ibc-go/releases/tag/v5.0.1) with Cosmos SDK v0.46.3.
+
+The `memo` field has been `FungibleTokenPacketData` and the `SendPacket` API has been simplified.
+
+---
+
+_October 17th, 2022_
+
+In iteration 21 we are continuing with the work on ICA improvements and collaborating with contributors to add a `memo` field to `FungibleTokenPacketData`.
+
+---
+
+_October 14th, 2022_
+
+In iteration 20 we have tagged the following releases:
+
+- [`v5.0.0`](https://github.com/cosmos/ibc-go/releases/tag/v5.0.0) with Cosmos SDK v0.46.1.
+- [`v6.0.0-alpha1`](https://github.com/cosmos/ibc-go/releases/tag/v6.0.0-alpha1).
+
+---
+
+_October 3rd, 2022_
+
+In iteration 20 we are continuing with the work on ICA improvements and we are planning to tag `v6.0.0-alpha1`. We are also planning to tag the final release of `v5.0.0`.
+
+---
+
 _September 30th, 20222_
 
-In iteration 20 we made a lot of progress on ICA improvements, which resulted in the first pre-release for v6.0.0. We tagged several releases:
+In iteration 19 we made a lot of progress on ICA improvements, which resulted in the first pre-release for v6.0.0. We tagged several releases:
 
 - [`v3.3.0`](https://github.com/cosmos/ibc-go/releases/tag/v3.3.0) and [`v4.1.0`](https://github.com/cosmos/ibc-go/releases/tag/v4.1.0) contain both a fix for a security vulnerability in the ICS-27 host submodule. Because of this vulnerability we decided to discontinue the `v3.0.x`, `v3.1.x`, `v3.2.x` and `v4.0.x` release lines. But please be also aware that `v3.3.0` and `v4.1.0` contain a bug that prevents fee-enabled ICA channels to be reopened again in close of channel closure due to packet timeout.
 - [`v5.0.0`](https://github.com/cosmos/ibc-go/releases/tag/v5.0.0) with the upgrade to Cosmos SDK v0.46.1.
@@ -23,19 +57,19 @@ We have also articulated in a document the process that we envision for taking [
 
 _September 19th, 20222_
 
-In iteration 20 we are continuing with the work on ICA improvements and we are planning to tag `v6.0.0-alpha1`. We are also planning to tag the final release of `v5.0.0`.
+In iteration 19 we are continuing with the work on ICA improvements and we are planning to tag `v6.0.0-alpha1`. We are also planning to tag the final release of `v5.0.0`.
 
 ---
 
 _September 16th, 20222_
 
-In iteration 19 we have been working mostly on the ICA improvements feature that will be released as `v6.0.0` (see the [milestone](https://github.com/cosmos/ibc-go/milestone/35) or [project board](https://github.com/orgs/cosmos/projects/7/views/23).
+In iteration 18 we have been working mostly on the ICA improvements feature that will be released as `v6.0.0` (see the [milestone](https://github.com/cosmos/ibc-go/milestone/35) or [project board](https://github.com/orgs/cosmos/projects/7/views/23).
 
 ---
 
 _September 5th, 20222_
 
-In iteration 19 we are going to focus on ICA improvements. Initially we thought we could release these changes in a new minor version of the v5 release line (i.e. `v5.1.0`), but while working on the feature we had to make some API breaking changes (see this [PR](https://github.com/cosmos/ibc-go/pull/2133) for details), so we will release this instead as `v6.0.0`. That means the 02-client refactor work will be released as `v7.0.0`. During this iteration we will do a first internal audit of the changes. Follow the progress on the [milestone](https://github.com/cosmos/ibc-go/milestone/35) or [project board](https://github.com/orgs/cosmos/projects/7/views/23).
+In iteration 18 we are going to focus on ICA improvements. Initially we thought we could release these changes in a new minor version of the v5 release line (i.e. `v5.1.0`), but while working on the feature we had to make some API breaking changes (see this [PR](https://github.com/cosmos/ibc-go/pull/2133) for details), so we will release this instead as `v6.0.0`. That means the 02-client refactor work will be released as `v7.0.0`. During this iteration we will do a first internal audit of the changes. Follow the progress on the [milestone](https://github.com/cosmos/ibc-go/milestone/35) or [project board](https://github.com/orgs/cosmos/projects/7/views/23).
 
 For the `v5.0.0` release, we are going to tag `v5.0.0-rc2` during this iteration. Hopefully that will be the last RC, and, if no issues are found, in two weeks maximum we will tag the final release.
 
@@ -43,7 +77,7 @@ For the `v5.0.0` release, we are going to tag `v5.0.0-rc2` during this iteration
 
 _September 2nd, 20222_
 
-In iteration 18 we have been working mostly on automating some e2e tests for the `v5.0.0` release and on the ICA improvements (see the [milestone](https://github.com/cosmos/ibc-go/milestone/35) and [project board](https://github.com/orgs/cosmos/projects/7/views/23).
+In iteration 17 we have been working mostly on automating some e2e tests for the `v5.0.0` release and on the ICA improvements (see the [milestone](https://github.com/cosmos/ibc-go/milestone/35) and [project board](https://github.com/orgs/cosmos/projects/7/views/23).
 
 ---
 
