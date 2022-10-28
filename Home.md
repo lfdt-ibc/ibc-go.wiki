@@ -11,6 +11,7 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 
 * [[How to upgrade ibc-go]]
 * [[How to upgrade a client]]
+* [[How to use groups with ICA]]
 
 ## Deep dives
 
