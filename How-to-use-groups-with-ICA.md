@@ -21,7 +21,7 @@ This is a step-by-step guide showing how to use the CLI of the Cosmos SDK `x/gro
 - `chain2`'s RPC endpoint runs on `http://localhost:27010` and REST API runs on `http://localhost:27011`.
 - hermes relayer.
 
-> This document is updated for ibc-go v6.0.0 and hermes 1.0.0.
+> This document is updated for ibc-go v6.0.0 and hermes v1.0.0.
 
 Based on your own situation, you might need to adjust the parameters or commands presented here.
 

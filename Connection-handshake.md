@@ -69,7 +69,7 @@ Some other useful resources:
 - `chain2`'s RPC endpoint runs on `http://localhost:27010` and REST API runs on `http://localhost:27011`.
 - hermes relayer.
 
-> This document is updated for ibc-go v4.0.0 and hermes 1.0.0.
+> This document is updated for ibc-go v4.0.0 and hermes v1.0.0.
 
 ## Assumptions
 
