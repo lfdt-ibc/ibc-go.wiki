@@ -11,7 +11,7 @@ In iteration 21 we have tagged a few releases:
 - [`v4.1.1`](https://github.com/cosmos/ibc-go/releases/tag/v4.1.1) with Cosmos SDK v0.45.10.
 - [`v5.0.1`](https://github.com/cosmos/ibc-go/releases/tag/v5.0.1) with Cosmos SDK v0.46.3.
 
-The `memo` field has been `FungibleTokenPacketData` and the `SendPacket` API has been simplified.
+The `memo` field has been added to `FungibleTokenPacketData` and the `SendPacket` API has been simplified.
 
 ---
 
