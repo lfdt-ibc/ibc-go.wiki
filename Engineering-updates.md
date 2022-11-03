@@ -9,6 +9,8 @@ In iteration 22 our first priority is going to be tagging the following releases
 - `v2.5.0`, `v3.4.0`, `v4.2.0` and `v5.1.0` with the optional `memo` field in `FungibleTokenPacketData`.
 - `v6.0.0-beta1` with the current status of the work on the ICA improvements.
 
+Besides that, we are going to do a security audit of the ICA changes
+
 If time permits, we might start picking up again issues from the 02-client refactor.
 
 ---
