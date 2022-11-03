@@ -13,3 +13,5 @@ _Expected release timeline as of October 28th, 20222_
    │            │            │            │            │            │            │
 October     November      December     January     February       March        April
    ◄──────────────── 2022 ───────────────► ◄────────────────── 2023 ────────────────────►
+
+v2.5.0
