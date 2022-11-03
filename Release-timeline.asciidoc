@@ -18,4 +18,4 @@ October     November      December     January     February       March        
 - `v6.0.0` will include the ICA improvements.
 - `v7.0.0` will include the 02-client refactor.
 
-For more details, see the [roadmap](https://github.com/cosmos/ibc-go/blob/main/docs/roadmap/roadmap.md) or the [project board](https://github.com/orgs/cosmos/projects/7/views/25).
+For more details, see the roadmap (https://github.com/cosmos/ibc-go/blob/main/docs/roadmap/roadmap.md) or the project board (https://github.com/orgs/cosmos/projects/7/views/25).
