@@ -14,8 +14,8 @@ _Expected release timeline as of October 28th, 20222_
 October     November      December     January     February       March        April
    ◄──────────────── 2022 ───────────────► ◄────────────────── 2023 ────────────────────►
 
-- `v2.5.0`, `v3.4.0`, `v4.2.0` and `v5.1.0` will include the optional `memo` field in `FungibleTokenPacketData` and the sequence number in `MsgTransferResponse.
+- `v2.5.0`, `v3.4.0`, `v4.2.0` and `v5.1.0` will include the optional `memo` field in `FungibleTokenPacketData` and the sequence number in `MsgTransferResponse`.
 - `v6.0.0` will include the ICA improvements.
-- `v7.0.0` will include the 02-client refactor.
+- `v7.0.0` will include the 02-client refactor and the localhost connection.
 
 For more details, see the roadmap (https://github.com/cosmos/ibc-go/blob/main/docs/roadmap/roadmap.md) or the project board (https://github.com/orgs/cosmos/projects/7/views/25).
