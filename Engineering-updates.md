@@ -10,6 +10,7 @@ In iteration 22 our first priority is going to be tagging the following releases
 - `v6.0.0-beta1` with the current status of the work on the ICA improvements.
 
 If time permits, we might start picking up again issues from the 02-client refactor.
+
 ---
 
 _October 28th, 2022_
