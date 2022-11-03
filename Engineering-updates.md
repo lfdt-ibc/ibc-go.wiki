@@ -2,6 +2,16 @@ _The engineering team at Interchain GmbH shares on a bi-weekly basis, on the las
 
 ---
 
+_October 31st, 2022_
+
+In iteration 22 our first priority is going to be tagging the following releases:
+
+- `v2.5.0`, `v3.4.0`, `v4.2.0` and `v5.1.0` with the optional `memo` field in `FungibleTokenPacketData`.
+- `v6.0.0-beta1` with the current status of the work on the ICA improvements.
+
+If time permits, we might start picking up again issues from the 02-client refactor.
+---
+
 _October 28th, 2022_
 
 In iteration 21 we have tagged a few releases: 
