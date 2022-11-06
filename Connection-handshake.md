@@ -434,7 +434,7 @@ URL: http://localhost:27000/abci_query?path="store/ibc/key"&data=0x636c69656e747
 
 > See [sample JSON response](./connections-deep-dive/chain1-proofclient-height174.json).
 
-If we take base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the client state of `chain2` stored in `chain1`:
+If we take the base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the client state of `chain2` stored in `chain1`:
 
 ```
 chain_id:"chain2" 
@@ -468,7 +468,7 @@ URL: http://localhost:27000/abci_query?path="store/ibc/key"&data=0x636c69656e747
 
 > See [sample JSON response](./connections-deep-dive/chain1-proofconsensus-height174.json).
 
-If we take base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the consensus state of `chain2` (at block height 106) stored in `chain1` (at block height 174):
+If we take the base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the consensus state of `chain2` (at block height 106) stored in `chain1` (at block height 174):
 
 ```
 timestamp:<seconds:1664047549 nanos:509581000 > 
@@ -950,7 +950,7 @@ URL: http://localhost:27010/abci_query?path="store/ibc/key"&data=0x636c69656e747
 
 > See [sample JSON response](./connections-deep-dive/chain2-proofclient-height144.json).
 
-If we take base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the client state of `chain1` stored in `chain2`:
+If we take the base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the client state of `chain1` stored in `chain2`:
 
 ```
 chain_id:"chain1" 
@@ -984,7 +984,7 @@ URL: http://localhost:27010/abci_query?path="store/ibc/key"&data=0x636c69656e747
 
 > See [sample JSON response](./connections-deep-dive/chain2-proofconsensus-height144.json).
 
-If we take base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the consensus state of `chain1` (at block height 209) stored in `chain2` (at block height 174):
+If we take the base64-encoded byte string from the value for the field `result.response.value` and we decode it, then we can inspect the information for the consensus state of `chain1` (at block height 209) stored in `chain2` (at block height 174):
 
 ```
 timestamp:<seconds:1664047735 nanos:238479000 > 
