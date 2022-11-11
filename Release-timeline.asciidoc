@@ -1,4 +1,4 @@
-_Expected release timeline as of October 28th, 20222_
+_Expected release timeline as of November 11th, 20222_
 
             ┌──────────┐                        ┌──────────┐
             │Week 47:  │                        │Week 9:   │
