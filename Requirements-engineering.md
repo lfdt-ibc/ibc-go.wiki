@@ -1,8 +1,4 @@
-# RFC 002: Requirements Engineering
-
-## Changelog
-
-- 2022-04-01: Inital draft (@crodriguezvega)
+# Requirements Engineering
 
 ## Abstract
 
