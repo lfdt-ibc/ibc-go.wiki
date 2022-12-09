@@ -6,6 +6,7 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 * [[Blog posts]]
 * [[Release timeline]]
 * [[Engineering updates]]
+* [[Requirements engineering]]
 
 ## How-to guides
 
