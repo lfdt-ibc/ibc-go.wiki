@@ -21,3 +21,7 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 ## Tutorials
 
 * [[Fee-enabled fungible token transfers]]
+
+## Knowledge sharing
+
+* [[CosmWasm <> IBC]]
