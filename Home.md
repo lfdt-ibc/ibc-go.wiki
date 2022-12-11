@@ -24,4 +24,4 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 
 ## Knowledge sharing
 
-* [[CosmWasm <> IBC]]
+* [[CosmWasm and IBC]]
