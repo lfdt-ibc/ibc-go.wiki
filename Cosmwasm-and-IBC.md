@@ -138,7 +138,7 @@ The response contains an empty list of `contracts` since we have not instantiate
 
 ### Instantiating the contract
 
-We instantiate the contract by executing the [InitMsg](https://github.com/CosmWasm/cw-plus/blob/main/contracts/cw20-ics20/src/msg.rs#L8-L18): 
+We instantiate the contract by executing the [`InitMsg`](https://github.com/CosmWasm/cw-plus/blob/main/contracts/cw20-ics20/src/msg.rs#L8-L18): 
 
 ```shell
 # Prepare the instantiation message
