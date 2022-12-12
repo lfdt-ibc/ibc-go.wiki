@@ -69,7 +69,7 @@ CosmWasm also provide an [`IbcMsg::Transfer` that can be used to do ICS20 transf
 
 ## CW20-ICS20
 
-We are going to deploy the [CW20-ICS20 contract](https://github.com/CosmWasm/cw-plus/tree/v0.16.0/contracts/cw20-ics20) and send CW20 tokens to a counterparty ICS20 application module.
+We are going to deploy the [CW20-ICS20 contract](https://github.com/CosmWasm/cw-plus/tree/v0.16.0/contracts/cw20-ics20) and send CW20 tokens to a counterparty ICS20 `transfer` application module.
 
 ### Setup
 
