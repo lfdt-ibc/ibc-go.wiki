@@ -52,12 +52,12 @@ Usefult sections of the documentation to understand at a high level how to write
 
 This [document](https://github.com/CosmWasm/cosmwasm/blob/main/IBC.md) explains what interfaces need to be implemented in a contract to enable IBC communication. Basically you need to expose 6 entry points:
 
-- [`ibc_channel_open`] to handle the `MsgChannelOpenInit` and `MsgChannelOpenTry` steps of the channel handshake.
-- [`ibc_channel_connect`] to handle the `MsgChannelOpenAck` and `MsgChannelOpenConfirm` steps of the channel handshake.
-- [`ibc_channel_close`] to handle channel closure.
-- [`ibc_packet_receive`] to handle `MsgRecvPacket`.
-- [`ibc_packet_ack`] to handle `MsgAcknowledgement`.
-- [`ibc_packet_timeout`] to handle `MsgTimeout`.
+- `ibc_channel_open` to handle the `MsgChannelOpenInit` and `MsgChannelOpenTry` steps of the channel handshake.
+- `ibc_channel_connect` to handle the `MsgChannelOpenAck` and `MsgChannelOpenConfirm` steps of the channel handshake.
+- `ibc_channel_close` to handle channel closure.
+- `ibc_packet_receive` to handle `MsgRecvPacket`.
+- `ibc_packet_ack` to handle `MsgAcknowledgement`.
+- `ibc_packet_timeout` to handle `MsgTimeout`.
 
 CosmWasm also provide an [`IbcMsg::Transfer` that can be used to do ICS20 transfers in a contract](https://github.com/CosmWasm/cosmwasm/blob/main/IBC.md#sending-tokens-via-ics20).
 
