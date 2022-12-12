@@ -231,7 +231,7 @@ EXECUTE='{"transfer":{"channel":"channel-0","remote_address":"cosmos17jaf89qy8lh
 --home ../../gm/chain1
 ```
 
-We know start hermes to relay the message:
+We now start hermes to relay the message:
 
 ```shell
 ./hermes --config config.toml start
@@ -942,13 +942,13 @@ EXECUTE='{"send_message":{"channel":"channel-0","message":"hello IBC"}}'
 --node http://localhost:27000 \
 ```
 
-We know start hermes to relay the message:
+We now start hermes to relay the message:
 
 ```shell
 ./hermes --config config.toml start
 ```
 
-After the message is relayed we can query state of both instances.
+After the message is relayed we can query the state of both instances.
 
 ### Querying the contract
 
@@ -972,7 +972,7 @@ data:
   latest_message: null
 ```
 
-We see that the `count_sent` is 1, which means that the message was successfully received on `chain2` and the acknowledgement was processed on `chain1`.
+We see that the `count_sent` is 1, which means that the message was successfully received on `chain2` and the acknowledgement was processed on `chain1`. `latest_message` is `null` because the contract on `chain1` has not received any message yet.
 
 On `chain2`:
 
