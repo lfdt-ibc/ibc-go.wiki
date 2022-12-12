@@ -76,7 +76,7 @@ We are going to deploy the [CW20-ICS20 contract](https://github.com/CosmWasm/cw-
 - Two chains: `chain1` runs wasmd and `chain2` runs ib-go's `simd` binary.
 - `chain1`'s RPC endpoint runs on `http://localhost:27000` and REST API runs on `http://localhost:27001`.
 - `chain2`'s RPC endpoint runs on `http://localhost:27010` and REST API runs on `http://localhost:27011`.
-- hermes relayer (configured with `clear_interval = 1`).
+- hermes relayer (configured with `clear_interval = 1` because at the time of writing hermes wouldn't relay the packets sent from a CosmWasm contract because they don't emit a web socket event tagged with `module = ibc` - see [this issue in hermes repository](https://github.com/informalsystems/hermes/issues/2850) for more details).
 
 At the time of writing the versions used were:
 - [wasmd v0.29.1](https://github.com/CosmWasm/wasmd/releases/tag/v0.29.1).
