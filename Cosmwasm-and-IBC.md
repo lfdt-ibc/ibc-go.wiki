@@ -3,7 +3,7 @@ This is not an in-depth tutorial of CosmWasm, just a collection of (hopefully) u
 ### Table of contents
 
 - [Resources](#resources)
-  - [Enabled IBC in a contract](#enable-ibc-in-a-contract)
+  - [Enable IBC in a contract](#enable-ibc-in-a-contract)
 - [Sample IBC contracts](#sample-ibc-contracts)
 - [CW20-ICS20](#cw20-ics20)
   - [Setup](#setup)
