@@ -1,20 +1,19 @@
-_Expected release timeline as of November 11th, 20222_
+_Expected release timeline as of December 21st, 20222_
 
-            ┌──────────┐                        ┌──────────┐
-            │Week 47:  │                        │Week 9:   │
-            │ - v6.0.0 │                        │ - v7.0.0 │
-            │          │                        │          │
-            │          │                        │          │
-            │          │                        │          │
-            │          │                        │          │ 
-            └┬─────────┘                        └─────┬────┘
-             │                                        │
-   ┌─────────┴──┬────────────┬────────────┬───────────┴┬────────────┬───────
-   │            │            │            │            │            │
-November     December     January     February       March        April
-   ◄───────── 2022 ─────────► ◄────────────────── 2023 ────────────────────►
+                      ┌──────────┐
+                      │Week 9:   │
+                      │ - v7.0.0 │
+                      │          │
+                      │          │
+                      │          │
+                      │          │ 
+                      └─────┬────┘
+                            │
+   ┌────────────┬───────────┴┬────────────┬──────
+   │            │            │            │
+January     February       March        April
+   ◄────────────────── 2023 ────────────────────►
 
-- `v6.0.0` will include the ICA improvements.
 - `v7.0.0` will include the 02-client refactor and the localhost connection.
 
 For more details, see the roadmap (https://github.com/cosmos/ibc-go/blob/main/docs/roadmap/roadmap.md) or the project board (https://github.com/orgs/cosmos/projects/7/views/25).
