@@ -1,0 +1,334 @@
+I[2023-03-07|09:28:47.203] starting node with ABCI Tendermint in-process module=server 
+I[2023-03-07|09:28:47.376] service start                                module=proxy msg="Starting multiAppConn service" impl=multiAppConn
+I[2023-03-07|09:28:47.376] service start                                module=abci-client connection=query msg="Starting localClient service" impl=localClient
+I[2023-03-07|09:28:47.376] service start                                module=abci-client connection=snapshot msg="Starting localClient service" impl=localClient
+I[2023-03-07|09:28:47.376] service start                                module=abci-client connection=mempool msg="Starting localClient service" impl=localClient
+I[2023-03-07|09:28:47.376] service start                                module=abci-client connection=consensus msg="Starting localClient service" impl=localClient
+I[2023-03-07|09:28:47.376] service start                                module=events msg="Starting EventBus service" impl=EventBus
+I[2023-03-07|09:28:47.376] service start                                module=pubsub msg="Starting PubSub service" impl=PubSub
+I[2023-03-07|09:28:47.447] service start                                module=txindex msg="Starting IndexerService service" impl=IndexerService
+I[2023-03-07|09:28:47.447] ABCI Handshake App Info                      module=consensus height=0 hash= software-version=0.47.0-rc3 protocol-version=0
+I[2023-03-07|09:28:47.447] ABCI Replay Blocks                           module=consensus appHeight=0 storeHeight=0 stateHeight=0
+I[2023-03-07|09:28:47.447] InitChain                                    module=server initialHeight=1 chainID=chain1
+I[2023-03-07|09:28:47.447] initializing blockchain state from genesis.json module=server 
+D[2023-03-07|09:28:47.447] running initialization for module            module=capability 
+D[2023-03-07|09:28:47.449] running initialization for module            module=auth 
+D[2023-03-07|09:28:47.450] running initialization for module            module=bank 
+D[2023-03-07|09:28:47.450] running initialization for module            module=distribution 
+D[2023-03-07|09:28:47.451] running initialization for module            module=staking 
+D[2023-03-07|09:28:47.451] running initialization for module            module=slashing 
+D[2023-03-07|09:28:47.451] running initialization for module            module=gov 
+D[2023-03-07|09:28:47.452] running initialization for module            module=mint 
+D[2023-03-07|09:28:47.452] running initialization for module            module=crisis 
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=1/12 name=distribution/nonnegative-outstanding
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=2/12 name=distribution/can-withdraw
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=3/12 name=distribution/reference-count
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=4/12 name=distribution/module-account
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=5/12 name=group/Group-TotalWeight
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=6/12 name=staking/module-accounts
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=7/12 name=staking/nonnegative-power
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=8/12 name=staking/positive-delegation
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=9/12 name=staking/delegator-shares
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=10/12 name=gov/module-account
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=11/12 name=bank/nonnegative-outstanding
+I[2023-03-07|09:28:47.452] asserting crisis invariants                  module=x/crisis inv=12/12 name=bank/total-supply
+I[2023-03-07|09:28:47.452] asserted all invariants                      module=x/crisis duration=633.375µs height=0
+D[2023-03-07|09:28:47.452] running initialization for module            module=genutil 
+I[2023-03-07|09:28:47.453] deliver tx                                   module=server tx="CvgCCrYCCiovY29zbW9zLnN0YWtpbmcudjFiZXRhMS5Nc2dDcmVhdGVWYWxpZGF0b3IShwIKCAoGY2hhaW4xEjsKEjEwMDAwMDAwMDAwMDAwMDAwMBISMjAwMDAwMDAwMDAwMDAwMDAwGhExMDAwMDAwMDAwMDAwMDAwMBoBMSItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwKjRjb3Ntb3N2YWxvcGVyMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRyd3BuaHp1MkMKHS9jb3Ntb3MuY3J5cHRvLmVkMjU1MTkuUHViS2V5EiIKIB9OrOaTLS181YH23iIbEjyCW5TDM/6uw0jENKyP6AbJOhEKBXN0YWtlEggxMDAwMDAwMBI9MjQ5MDc2MjhkNTk4MjM0ODdhNTg3ZDliZWFhOWNlODA1MjVhMGE0Y0AxOTIuMTY4LjE3OC41OToyNjY1NhJWCk4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiECmtbisjOkJTKW5KVD3iI55qrPDVsyVGoe4kHj2okShToSBAoCCAESBBDAmgwaQGeiU6fxQ59RRoxy2WQn2mgNKX+HTme4//t+l4g/X/sdPL1ITotR25gddl6reRlxYxm2nXXOkzGOclQPUPai3Ik="
+I[2023-03-07|09:28:47.453] run tx                                       module=server mode=3 tx="CvgCCrYCCiovY29zbW9zLnN0YWtpbmcudjFiZXRhMS5Nc2dDcmVhdGVWYWxpZGF0b3IShwIKCAoGY2hhaW4xEjsKEjEwMDAwMDAwMDAwMDAwMDAwMBISMjAwMDAwMDAwMDAwMDAwMDAwGhExMDAwMDAwMDAwMDAwMDAwMBoBMSItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwKjRjb3Ntb3N2YWxvcGVyMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRyd3BuaHp1MkMKHS9jb3Ntb3MuY3J5cHRvLmVkMjU1MTkuUHViS2V5EiIKIB9OrOaTLS181YH23iIbEjyCW5TDM/6uw0jENKyP6AbJOhEKBXN0YWtlEggxMDAwMDAwMBI9MjQ5MDc2MjhkNTk4MjM0ODdhNTg3ZDliZWFhOWNlODA1MjVhMGE0Y0AxOTIuMTY4LjE3OC41OToyNjY1NhJWCk4KRgofL2Nvc21vcy5jcnlwdG8uc2VjcDI1NmsxLlB1YktleRIjCiECmtbisjOkJTKW5KVD3iI55qrPDVsyVGoe4kHj2okShToSBAoCCAESBBDAmgwaQGeiU6fxQ59RRoxy2WQn2mgNKX+HTme4//t+l4g/X/sdPL1ITotR25gddl6reRlxYxm2nXXOkzGOclQPUPai3Ik="
+I[2023-03-07|09:28:47.467] run msgs                                     module=server mode=3 msg="description:<moniker:\"chain1\" > commission:<rate:\"100000000000000000\" max_rate:\"200000000000000000\" max_change_rate:\"10000000000000000\" > min_self_delegation:\"1\" delegator_address:\"cosmos15k5g0h7zjf78wmq9q88ujwzf2cyxeudrt48zw0\" validator_address:\"cosmosvaloper15k5g0h7zjf78wmq9q88ujwzf2cyxeudrwpnhzu\" pubkey:<type_url:\"/cosmos.crypto.ed25519.PubKey\" value:\"\\n \\037N\\254\\346\\223--|\\325\\201\\366\\336\\\"\\033\\022<\\202[\\224\\3033\\376\\256\\303H\\3044\\254\\217\\350\\006\\311\" > value:<denom:\"stake\" amount:\"10000000\" > "
+I[2023-03-07|09:28:47.467] run msgs                                     module=server events=
+D[2023-03-07|09:28:47.467] running initialization for module            module=evidence 
+D[2023-03-07|09:28:47.467] running initialization for module            module=authz 
+D[2023-03-07|09:28:47.467] running initialization for module            module=feegrant 
+D[2023-03-07|09:28:47.468] running initialization for module            module=nft 
+D[2023-03-07|09:28:47.468] running initialization for module            module=group 
+D[2023-03-07|09:28:47.468] running initialization for module            module=params 
+D[2023-03-07|09:28:47.468] running initialization for module            module=upgrade 
+D[2023-03-07|09:28:47.468] running initialization for module            module=vesting 
+D[2023-03-07|09:28:47.468] running initialization for module            module=consensus 
+I[2023-03-07|09:28:47.484] Completed ABCI Handshake - CometBFT and App are synced module=consensus appHeight=0 appHash=
+I[2023-03-07|09:28:47.484] Version info                                 module=server tendermint_version=0.37.0-alpha.3 abci=1.0.0 block=11 p2p=8 commit_hash=
+I[2023-03-07|09:28:47.484] This node is a validator                     module=consensus addr=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF pubKey=PubKeyEd25519{1F4EACE6932D2D7CD581F6DE221B123C825B94C333FEAEC348C434AC8FE806C9}
+I[2023-03-07|09:28:47.552] P2P Node ID                                  module=p2p ID=24907628d59823487a587d9beaa9ce80525a0a4c file=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/config/node_key.json
+I[2023-03-07|09:28:47.552] Adding persistent peers                      module=p2p addrs=[]
+I[2023-03-07|09:28:47.552] Adding unconditional peer ids                module=p2p ids=[]
+I[2023-03-07|09:28:47.552] Add our address to book                      module=p2p book=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/config/addrbook.json addr=24907628d59823487a587d9beaa9ce80525a0a4c@0.0.0.0:27003
+I[2023-03-07|09:28:47.552] service start                                module=server msg="Starting Node service" impl=Node
+I[2023-03-07|09:28:47.552] Starting pprof server                        module=server laddr=0.0.0.0:27004
+I[2023-03-07|09:28:47.552] serve                                        module=rpc-server msg="Starting RPC HTTP server on [::]:27000"
+I[2023-03-07|09:28:47.553] service start                                module=p2p msg="Starting P2P Switch service" impl="P2P Switch"
+I[2023-03-07|09:28:47.556] service start                                module=blockchain msg="Starting Reactor service" impl=Reactor
+I[2023-03-07|09:28:47.556] service start                                module=consensus msg="Starting Consensus service" impl=ConsensusReactor
+I[2023-03-07|09:28:47.556] Reactor                                      module=consensus waitSync=false
+I[2023-03-07|09:28:47.556] service start                                module=consensus msg="Starting State service" impl=ConsensusState
+I[2023-03-07|09:28:47.556] service start                                module=consensus wal=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/data/cs.wal/wal msg="Starting baseWAL service" impl=baseWAL
+I[2023-03-07|09:28:47.573] service start                                module=consensus wal=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/data/cs.wal/wal msg="Starting Group service" impl=Group
+I[2023-03-07|09:28:47.573] service start                                module=consensus msg="Starting TimeoutTicker service" impl=TimeoutTicker
+I[2023-03-07|09:28:47.573] Searching for height                         module=consensus wal=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/data/cs.wal/wal height=1 min=0 max=0
+D[2023-03-07|09:28:47.573] Starting timeout routine                     module=consensus 
+I[2023-03-07|09:28:47.573] Searching for height                         module=consensus wal=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/data/cs.wal/wal height=0 min=0 max=0
+I[2023-03-07|09:28:47.573] Found                                        module=consensus wal=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/data/cs.wal/wal height=0 index=0
+I[2023-03-07|09:28:47.573] Catchup by replaying consensus messages      module=consensus height=1
+I[2023-03-07|09:28:47.573] Replay: Done                                 module=consensus 
+I[2023-03-07|09:28:47.573] service start                                module=evidence msg="Starting Evidence service" impl=Evidence
+I[2023-03-07|09:28:47.573] service start                                module=statesync msg="Starting StateSync service" impl=StateSync
+I[2023-03-07|09:28:47.573] service start                                module=pex msg="Starting PEX service" impl=PEX
+I[2023-03-07|09:28:47.573] service start                                module=p2p book=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/config/addrbook.json msg="Starting AddrBook service" impl=AddrBook
+D[2023-03-07|09:28:47.573] Received tick                                module=consensus old_ti="{Duration:0s Height:0 Round:0 Step:RoundStepUnknown}" new_ti="{Duration:4.97774s Height:1 Round:0 Step:RoundStepNewHeight}"
+D[2023-03-07|09:28:47.574] Timer already stopped                        module=consensus 
+D[2023-03-07|09:28:47.574] Scheduled timeout                            module=consensus dur=4.97774s height=1 round=0 step=RoundStepNewHeight
+I[2023-03-07|09:28:47.574] Saving AddrBook to file                      module=p2p book=/Users/carlosrodriguez/Work/testing/sdk/gm/chain1/config/addrbook.json size=0
+I[2023-03-07|09:28:47.574] Ensure peers                                 module=pex numOutPeers=0 numInPeers=0 numDialing=0 numToDial=10
+I[2023-03-07|09:28:47.575] No addresses to dial. Falling back to seeds  module=pex 
+D[2023-03-07|09:28:47.575] grpc client assigned to client context       module=server target=127.0.0.1:27002
+I[2023-03-07|09:28:47.768] starting API server...                       module=api-server 
+I[2023-03-07|09:28:47.768] serve                                        module=api-server msg="Starting RPC HTTP server on [::]:27001"
+I[2023-03-07|09:28:52.551] Timed out                                    module=consensus dur=4.97774s height=1 round=0 step=RoundStepNewHeight
+D[2023-03-07|09:28:52.551] received tock                                module=consensus timeout=4.97774s height=1 round=0 step=RoundStepNewHeight
+D[2023-03-07|09:28:52.552] entering new round                           module=consensus height=1 round=0 current=1/0/RoundStepNewHeight
+D[2023-03-07|09:28:52.552] entering propose step                        module=consensus height=1 round=0 current=1/0/RoundStepNewRound
+D[2023-03-07|09:28:52.552] node is a validator                          module=consensus height=1 round=0
+D[2023-03-07|09:28:52.552] propose step; our turn to propose            module=consensus height=1 round=0 proposer=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF
+D[2023-03-07|09:28:52.552] Received tick                                module=consensus old_ti="{Duration:4.97774s Height:1 Round:0 Step:RoundStepNewHeight}" new_ti="{Duration:3s Height:1 Round:0 Step:RoundStepPropose}"
+D[2023-03-07|09:28:52.552] Timer already stopped                        module=consensus 
+D[2023-03-07|09:28:52.552] Scheduled timeout                            module=consensus dur=3s height=1 round=0 step=RoundStepPropose
+I[2023-03-07|09:28:52.552] prepare proposal                             module=server height=1
+D[2023-03-07|09:28:52.576] signed proposal                              module=consensus height=1 round=0 proposal="Proposal{1/0 (E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479:1:D7BA8B431E62, -1) 4AD3EEA19D77 @ 2023-03-07T08:28:52.567089Z}"
+D[2023-03-07|09:28:52.576] Broadcast                                    module=p2p channel=32
+I[2023-03-07|09:28:52.593] received proposal                            module=consensus proposal="Proposal{1/0 (E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479:1:D7BA8B431E62, -1) 4AD3EEA19D77 @ 2023-03-07T08:28:52.567089Z}"
+I[2023-03-07|09:28:52.606] received complete proposal block             module=consensus height=1 hash=E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479
+D[2023-03-07|09:28:52.606] entering prevote step                        module=consensus height=1 round=0 current=1/0/RoundStepPropose
+I[2023-03-07|09:28:52.606] process proposal                             module=server height=1
+D[2023-03-07|09:28:52.606] prevote step: ProposalBlock is valid         module=consensus height=1 round=0
+D[2023-03-07|09:28:52.621] signed and pushed vote                       module=consensus height=1 round=0 vote="Vote{0:04D37D8F490D 1/00/SIGNED_MSG_TYPE_PREVOTE(Prevote) E9956E6C1A20 45D5D38EFEF8 @ 2023-03-07T08:28:52.617372Z}"
+D[2023-03-07|09:28:52.621] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:28:52.621] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:28:52.637] adding vote                                  module=consensus vote_height=1 vote_type=SIGNED_MSG_TYPE_PREVOTE val_index=0 cs_height=1
+D[2023-03-07|09:28:52.637] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:28:52.638] added vote to prevote                        module=consensus vote="Vote{0:04D37D8F490D 1/00/SIGNED_MSG_TYPE_PREVOTE(Prevote) E9956E6C1A20 45D5D38EFEF8 @ 2023-03-07T08:28:52.617372Z}" prevotes="VoteSet{H:1 R:0 T:SIGNED_MSG_TYPE_PREVOTE +2/3:E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479:1:D7BA8B431E62(1) BA{1:x} map[]}"
+D[2023-03-07|09:28:52.638] updating valid block because of POL          module=consensus valid_round=-1 pol_round=0
+D[2023-03-07|09:28:52.638] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:28:52.638] entering precommit step                      module=consensus height=1 round=0 current=1/0/RoundStepPrevote
+D[2023-03-07|09:28:52.638] precommit step; +2/3 prevoted proposal block; locking module=consensus height=1 round=0 hash=E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479
+D[2023-03-07|09:28:52.652] signed and pushed vote                       module=consensus height=1 round=0 vote="Vote{0:04D37D8F490D 1/00/SIGNED_MSG_TYPE_PRECOMMIT(Precommit) E9956E6C1A20 727462680562 @ 2023-03-07T08:28:52.650979Z}"
+D[2023-03-07|09:28:52.652] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:28:52.652] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:28:52.668] adding vote                                  module=consensus vote_height=1 vote_type=SIGNED_MSG_TYPE_PRECOMMIT val_index=0 cs_height=1
+D[2023-03-07|09:28:52.668] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:28:52.668] added vote to precommit                      module=consensus height=1 round=0 validator=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF vote_timestamp="2023-03-07 08:28:52.650979 +0000 UTC" data=Votes:10/10(1.000)
+D[2023-03-07|09:28:52.668] entering new round with invalid args         module=consensus height=1 round=0 current=1/0/RoundStepPrecommit
+D[2023-03-07|09:28:52.668] entering precommit step with invalid args    module=consensus height=1 round=0 current=1/0/RoundStepPrecommit
+D[2023-03-07|09:28:52.668] entering commit step                         module=consensus height=1 commit_round=0 current=1/0/RoundStepPrecommit
+D[2023-03-07|09:28:52.669] commit is for a locked block; set ProposalBlock=LockedBlock module=consensus height=1 commit_round=0 block_hash=E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479
+D[2023-03-07|09:28:52.669] Broadcast                                    module=p2p channel=32
+I[2023-03-07|09:28:52.669] finalizing commit of block                   module=consensus height=1 hash=E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479 root=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855 num_txs=0
+D[2023-03-07|09:28:52.669] committed block                              module=consensus height=1 block="Block{\n  Header{\n    Version:        {11 0}\n    ChainID:        chain1\n    Height:         1\n    Time:           2023-03-03 09:51:50.785369 +0000 UTC\n    LastBlockID:    :0:000000000000\n    LastCommit:     E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Data:           E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Validators:     CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    NextValidators: CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    App:            E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Consensus:      048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F\n    Results:        E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Evidence:       E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Proposer:       04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF\n  }#E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479\n  Data{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  EvidenceData{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  Commit{\n    Height:     0\n    Round:      0\n    BlockID:    :0:000000000000\n    Signatures:\n      \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n}#E9956E6C1A2050F7897046277F81D541C3EDFE3F80A1B773989054CF768DC479"
+I[2023-03-07|09:28:52.698] begin block                                  module=server hash=e9956e6c1a2050f7897046277f81d541c3edfe3f80a1b773989054cf768dc479 height=1 apphash=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+I[2023-03-07|09:28:52.698] minted coins from module account             module=x/bank amount=4stake from=mint
+I[2023-03-07|09:28:52.699] end block                                    module=server height=1
+I[2023-03-07|09:28:52.699] executed block                               module=state height=1 num_valid_txs=0 num_invalid_txs=0
+I[2023-03-07|09:28:52.713] commit                                       module=server 
+I[2023-03-07|09:28:52.732] commit synced                                module=server commit=436F6D6D697449447B5B3331203130302031383120313139203939203238203534203937203637203232302037342031303820343720323239203338203730203134203132352033342033322038312031343020313233203220313730203320323532203136302031393020313634203138372032335D3A317D
+I[2023-03-07|09:28:52.733] committed state                              module=state height=1 num_txs=0 app_hash=1F64B577631C366143DC4A6C2FE526460E7D2220518C7B02AA03FCA0BEA4BB17
+D[2023-03-07|09:28:52.733] Updating evidence pool                       module=evidence last_block_height=1 last_block_time="2023-03-03 09:51:50.785369 +0000 UTC"
+D[2023-03-07|09:28:52.733] snapshot is skipped                          module=server height=1
+D[2023-03-07|09:28:52.746] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:28:52.746] Received tick                                module=consensus old_ti="{Duration:3s Height:1 Round:0 Step:RoundStepPropose}" new_ti="{Duration:4.923328s Height:2 Round:0 Step:RoundStepNewHeight}"
+D[2023-03-07|09:28:52.747] Scheduled timeout                            module=consensus dur=4.923328s height=2 round=0 step=RoundStepNewHeight
+D[2023-03-07|09:28:52.746] Attempt to update stats for non-existent peer module=consensus peer=
+I[2023-03-07|09:28:52.761] indexed block exents                         module=txindex height=1
+D[2023-03-07|09:28:52.761] indexed transactions                         module=txindex height=1 num_txs=0
+
+For clarity the logs generated when creating blocks for heights 2 and 3 have been removed
+
+Block at height 4 is commited
+I[2023-03-07|09:29:08.020] finalizing commit of block                   module=consensus height=4 hash=A1553AC033B0537CCAA2EDDDA6DB7C1E8E571F486E474C194DF8D63639233240 root=A8B2229F34E38C5999A276F688F5711754291B973C59DB117AFCE79CB403464C num_txs=0
+D[2023-03-07|09:29:08.020] committed block                              module=consensus height=4 block="Block{\n  Header{\n    Version:        {11 0}\n    ChainID:        chain1\n    Height:         4\n    Time:           2023-03-07 08:29:02.882826 +0000 UTC\n    LastBlockID:    6C0413332CD98DB933A83772807CF24DCC6C48A62B2455F404388E470E8FC911:1:D7FF2D13E156\n    LastCommit:     87ADBFA6B15CD5EF3387740DE17B01AAE8507E1C752DF2E088B4436690D088CE\n    Data:           E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Validators:     CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    NextValidators: CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    App:            A8B2229F34E38C5999A276F688F5711754291B973C59DB117AFCE79CB403464C\n    Consensus:      048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F\n    Results:        E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Evidence:       E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Proposer:       04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF\n  }#A1553AC033B0537CCAA2EDDDA6DB7C1E8E571F486E474C194DF8D63639233240\n  Data{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  EvidenceData{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  Commit{\n    Height:     3\n    Round:      0\n    BlockID:    6C0413332CD98DB933A83772807CF24DCC6C48A62B2455F404388E470E8FC911:1:D7FF2D13E156\n    Signatures:\n      CommitSig{7211D52B8959 by 04D37D8F490D on 2 @ 2023-03-07T08:29:02.882826Z}\n  }#87ADBFA6B15CD5EF3387740DE17B01AAE8507E1C752DF2E088B4436690D088CE\n}#A1553AC033B0537CCAA2EDDDA6DB7C1E8E571F486E474C194DF8D63639233240"
+
+Begin block for height 5
+I[2023-03-07|09:29:08.052] begin block                                  module=server hash=a1553ac033b0537ccaa2eddda6db7c1e8e571f486e474c194df8d63639233240 height=4 apphash=a8b2229f34e38c5999a276f688f5711754291b973c59db117afce79cb403464c
+
+I[2023-03-07|09:29:08.053] minted coins from module account             module=x/bank amount=4stake from=mint
+I[2023-03-07|09:29:08.054] end block                                    module=server height=4
+I[2023-03-07|09:29:08.054] executed block                               module=state height=4 num_valid_txs=0 num_invalid_txs=0
+I[2023-03-07|09:29:08.073] commit                                       module=server 
+I[2023-03-07|09:29:08.102] commit synced                                module=server commit=436F6D6D697449447B5B32313120323035203130342031343720313320313637203130312031362038382031323120313339203836203130362031372033342031353720363220323032203233302032323620313534203230352034372036372031373320313920313635203630203232372033322031382039315D3A347D
+I[2023-03-07|09:29:08.102] committed state                              module=state height=4 num_txs=0 app_hash=D3CD68930DA7651058798B566A11229D3ECAE6E29ACD2F43AD13A53CE320125B
+D[2023-03-07|09:29:08.102] Updating evidence pool                       module=evidence last_block_height=4 last_block_time="2023-03-07 08:29:02.882826 +0000 UTC"
+D[2023-03-07|09:29:08.103] snapshot is skipped                          module=server height=4
+D[2023-03-07|09:29:08.117] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:08.117] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:29:08.117] Received tick                                module=consensus old_ti="{Duration:3s Height:4 Round:0 Step:RoundStepPropose}" new_ti="{Duration:4.903062s Height:5 Round:0 Step:RoundStepNewHeight}"
+D[2023-03-07|09:29:08.122] Scheduled timeout                            module=consensus dur=4.903062s height=5 round=0 step=RoundStepNewHeight
+I[2023-03-07|09:29:08.134] indexed block exents                         module=txindex height=4
+D[2023-03-07|09:29:08.134] indexed transactions                         module=txindex height=4 num_txs=0
+D[2023-03-07|09:29:11.220] served RPC HTTP response                     module=rpc-server method=POST url=/ status=200 duration=2 remoteAddr=[::1]:61709
+D[2023-03-07|09:29:11.221] served RPC HTTP response                     module=rpc-server method=POST url=/ status=200 duration=0 remoteAddr=[::1]:61709
+I[2023-03-07|09:29:13.025] Timed out                                    module=consensus dur=4.903062s height=5 round=0 step=RoundStepNewHeight
+D[2023-03-07|09:29:13.025] received tock                                module=consensus timeout=4.903062s height=5 round=0 step=RoundStepNewHeight
+D[2023-03-07|09:29:13.025] entering new round                           module=consensus height=5 round=0 current=5/0/RoundStepNewHeight
+D[2023-03-07|09:29:13.025] entering propose step                        module=consensus height=5 round=0 current=5/0/RoundStepNewRound
+D[2023-03-07|09:29:13.025] node is a validator                          module=consensus height=5 round=0
+D[2023-03-07|09:29:13.025] Received tick                                module=consensus old_ti="{Duration:4.903062s Height:5 Round:0 Step:RoundStepNewHeight}" new_ti="{Duration:3s Height:5 Round:0 Step:RoundStepPropose}"
+D[2023-03-07|09:29:13.025] propose step; our turn to propose            module=consensus height=5 round=0 proposer=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF
+D[2023-03-07|09:29:13.025] Timer already stopped                        module=consensus 
+D[2023-03-07|09:29:13.025] Scheduled timeout                            module=consensus dur=3s height=5 round=0 step=RoundStepPropose
+I[2023-03-07|09:29:13.025] prepare proposal                             module=server height=5
+D[2023-03-07|09:29:13.049] signed proposal                              module=consensus height=5 round=0 proposal="Proposal{5/0 (3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46:1:BA3B7D2C49AF, -1) 1512427C65C9 @ 2023-03-07T08:29:13.045123Z}"
+D[2023-03-07|09:29:13.049] Broadcast                                    module=p2p channel=32
+I[2023-03-07|09:29:13.067] received proposal                            module=consensus proposal="Proposal{5/0 (3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46:1:BA3B7D2C49AF, -1) 1512427C65C9 @ 2023-03-07T08:29:13.045123Z}"
+
+Transaction with MsgSend has been received and CheckTx is executed in mode 0 (runTxModeCheck)
+hash=3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46 is the hash of the transaction with the MsgSend
+I[2023-03-07|09:29:13.073] check tx                                     module=server type=NEW tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+I[2023-03-07|09:29:13.073] run tx                                       module=server mode=0 tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+
+I[2023-03-07|09:29:13.087] received complete proposal block             module=consensus height=5 hash=3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46
+D[2023-03-07|09:29:13.087] entering prevote step                        module=consensus height=5 round=0 current=5/0/RoundStepPropose
+I[2023-03-07|09:29:13.091] run msgs                                     module=server mode=0 msg="from_address:\"cosmos13tktw8hvst7w5rns0v5kt4cxqeaa6yvt380j34\" to_address:\"cosmos15k5g0h7zjf78wmq9q88ujwzf2cyxeudrt48zw0\" amount:<denom:\"stake\" amount:\"100\" > "
+I[2023-03-07|09:29:13.091] process proposal                             module=server height=5
+
+CheckTX succeeds and the transaction is added to the mempool
+D[2023-03-07|09:29:13.091] added good transaction                       module=server tx=6519CFE6D37279A9C9C2E18325CD8416DFD8F3391C63E86A85254CA504CD1847 res="&{CheckTx:log:\"[]\" gas_wanted:200000 gas_used:35564 }" height=4 total=1
+
+D[2023-03-07|09:29:13.091] prevote step: ProposalBlock is valid         module=consensus height=5 round=0
+
+Response from HTTP RPC server to the broadcast command
+D[2023-03-07|09:29:13.091] served RPC HTTP response                     module=rpc-server method=POST url=/ status=200 duration=21 remoteAddr=[::1]:61709
+
+D[2023-03-07|09:29:13.107] signed and pushed vote                       module=consensus height=5 round=0 vote="Vote{0:04D37D8F490D 5/00/SIGNED_MSG_TYPE_PREVOTE(Prevote) 3B4DD13C4401 B1225C24B842 @ 2023-03-07T08:29:13.104438Z}"
+D[2023-03-07|09:29:13.107] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:13.107] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:29:13.124] adding vote                                  module=consensus vote_height=5 vote_type=SIGNED_MSG_TYPE_PREVOTE val_index=0 cs_height=5
+D[2023-03-07|09:29:13.124] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:13.124] added vote to prevote                        module=consensus vote="Vote{0:04D37D8F490D 5/00/SIGNED_MSG_TYPE_PREVOTE(Prevote) 3B4DD13C4401 B1225C24B842 @ 2023-03-07T08:29:13.104438Z}" prevotes="VoteSet{H:5 R:0 T:SIGNED_MSG_TYPE_PREVOTE +2/3:3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46:1:BA3B7D2C49AF(1) BA{1:x} map[]}"
+D[2023-03-07|09:29:13.124] updating valid block because of POL          module=consensus valid_round=-1 pol_round=0
+D[2023-03-07|09:29:13.124] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:13.124] entering precommit step                      module=consensus height=5 round=0 current=5/0/RoundStepPrevote
+D[2023-03-07|09:29:13.124] precommit step; +2/3 prevoted proposal block; locking module=consensus height=5 round=0 hash=3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46
+D[2023-03-07|09:29:13.139] signed and pushed vote                       module=consensus height=5 round=0 vote="Vote{0:04D37D8F490D 5/00/SIGNED_MSG_TYPE_PRECOMMIT(Precommit) 3B4DD13C4401 82ABEDD758F0 @ 2023-03-07T08:29:13.137286Z}"
+D[2023-03-07|09:29:13.139] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:13.139] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:29:13.158] adding vote                                  module=consensus vote_height=5 vote_type=SIGNED_MSG_TYPE_PRECOMMIT val_index=0 cs_height=5
+D[2023-03-07|09:29:13.158] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:13.158] added vote to precommit                      module=consensus height=5 round=0 validator=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF vote_timestamp="2023-03-07 08:29:13.137286 +0000 UTC" data=Votes:10/10(1.000)
+D[2023-03-07|09:29:13.158] entering new round with invalid args         module=consensus height=5 round=0 current=5/0/RoundStepPrecommit
+D[2023-03-07|09:29:13.158] entering precommit step with invalid args    module=consensus height=5 round=0 current=5/0/RoundStepPrecommit
+D[2023-03-07|09:29:13.158] entering commit step                         module=consensus height=5 commit_round=0 current=5/0/RoundStepPrecommit
+D[2023-03-07|09:29:13.158] commit is for a locked block; set ProposalBlock=LockedBlock module=consensus height=5 commit_round=0 block_hash=3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46
+D[2023-03-07|09:29:13.158] Broadcast                                    module=p2p channel=32
+
+Block at height 5 is commited
+I[2023-03-07|09:29:13.163] finalizing commit of block                   module=consensus height=5 hash=3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46 root=D3CD68930DA7651058798B566A11229D3ECAE6E29ACD2F43AD13A53CE320125B num_txs=0
+D[2023-03-07|09:29:13.163] committed block                              module=consensus height=5 block="Block{\n  Header{\n    Version:        {11 0}\n    ChainID:        chain1\n    Height:         5\n    Time:           2023-03-07 08:29:08.002803 +0000 UTC\n    LastBlockID:    A1553AC033B0537CCAA2EDDDA6DB7C1E8E571F486E474C194DF8D63639233240:1:331EF0DD8F6F\n    LastCommit:     74581D9BD4D6DB96580AC430C46FE5DF1BD6E4C50A200FB13A0AF2FECAD3AE19\n    Data:           E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Validators:     CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    NextValidators: CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    App:            D3CD68930DA7651058798B566A11229D3ECAE6E29ACD2F43AD13A53CE320125B\n    Consensus:      048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F\n    Results:        E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Evidence:       E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Proposer:       04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF\n  }#3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46\n  Data{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  EvidenceData{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  Commit{\n    Height:     4\n    Round:      0\n    BlockID:    A1553AC033B0537CCAA2EDDDA6DB7C1E8E571F486E474C194DF8D63639233240:1:331EF0DD8F6F\n    Signatures:\n      CommitSig{015FA7F4C8B3 by 04D37D8F490D on 2 @ 2023-03-07T08:29:08.002803Z}\n  }#74581D9BD4D6DB96580AC430C46FE5DF1BD6E4C50A200FB13A0AF2FECAD3AE19\n}#3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46"
+
+Begin block for height 6. This is the block where the transaction with MsgSend will be executed
+hash=3b4dd13c4401bde077377ed550457ee1d59fb54f11824e1f4827856160f4aa46 is the hash of the previous (height 5) block
+I[2023-03-07|09:29:13.193] begin block                                  module=server hash=3b4dd13c4401bde077377ed550457ee1d59fb54f11824e1f4827856160f4aa46 height=5 apphash=d3cd68930da7651058798b566a11229d3ecae6e29acd2f43ad13a53ce320125b
+
+I[2023-03-07|09:29:13.194] minted coins from module account             module=x/bank amount=4stake from=mint
+I[2023-03-07|09:29:13.196] end block                                    module=server height=5
+I[2023-03-07|09:29:13.196] executed block                               module=state height=5 num_valid_txs=0 num_invalid_txs=0
+I[2023-03-07|09:29:13.211] commit                                       module=server 
+I[2023-03-07|09:29:13.239] commit synced                                module=server commit=436F6D6D697449447B5B3130312034342033382031343220313932203537203237203933203233372032343720363820323332203131332039372031303220343020313935203233312031343120323432203130362035312039342032333120373220313931203131352031373120323438203131372039372036395D3A357D
+I[2023-03-07|09:29:13.239] committed state                              module=state height=5 num_txs=0 app_hash=652C268EC0391B5DEDF744E871616628C3E78DF26A335EE748BF73ABF8756145
+D[2023-03-07|09:29:13.239] recheck txs                                  module=server numtxs=1 height=5
+D[2023-03-07|09:29:13.239] snapshot is skipped                          module=server height=5
+
+CheckTx is executed in mode 0 (runTxModeReCheck)
+I[2023-03-07|09:29:13.239] check tx                                     module=server type=RECHECK tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+I[2023-03-07|09:29:13.239] run tx                                       module=server mode=1 tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+I[2023-03-07|09:29:13.240] run msgs                                     module=server mode=1 msg="from_address:\"cosmos13tktw8hvst7w5rns0v5kt4cxqeaa6yvt380j34\" to_address:\"cosmos15k5g0h7zjf78wmq9q88ujwzf2cyxeudrt48zw0\" amount:<denom:\"stake\" amount:\"100\" > "
+D[2023-03-07|09:29:13.240] done rechecking txs                          module=server
+
+D[2023-03-07|09:29:13.240] Updating evidence pool                       module=evidence last_block_height=5 last_block_time="2023-03-07 08:29:08.002803 +0000 UTC"
+D[2023-03-07|09:29:13.251] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:13.251] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:29:13.251] Received tick                                module=consensus old_ti="{Duration:3s Height:5 Round:0 Step:RoundStepPropose}" new_ti="{Duration:4.907388s Height:6 Round:0 Step:RoundStepNewHeight}"
+D[2023-03-07|09:29:13.253] Scheduled timeout                            module=consensus dur=4.907388s height=6 round=0 step=RoundStepNewHeight
+I[2023-03-07|09:29:13.266] indexed block exents                         module=txindex height=5
+D[2023-03-07|09:29:13.267] indexed transactions                         module=txindex height=5 num_txs=0
+I[2023-03-07|09:29:17.575] Ensure peers                                 module=pex numOutPeers=0 numInPeers=0 numDialing=0 numToDial=10
+I[2023-03-07|09:29:17.575] No addresses to dial. Falling back to seeds  module=pex 
+I[2023-03-07|09:29:18.161] Timed out                                    module=consensus dur=4.907388s height=6 round=0 step=RoundStepNewHeight
+D[2023-03-07|09:29:18.161] received tock                                module=consensus timeout=4.907388s height=6 round=0 step=RoundStepNewHeight
+
+Validator proposes a new block including the transaction with MsgSend
+D[2023-03-07|09:29:18.161] entering new round                           module=consensus height=6 round=0 current=6/0/RoundStepNewHeight
+D[2023-03-07|09:29:18.161] entering propose step                        module=consensus height=6 round=0 current=6/0/RoundStepNewRound
+D[2023-03-07|09:29:18.161] node is a validator                          module=consensus height=6 round=0
+D[2023-03-07|09:29:18.161] propose step; our turn to propose            module=consensus height=6 round=0 proposer=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF
+I[2023-03-07|09:29:18.161] prepare proposal                             module=server height=6
+
+Run the transactions in the block in mode 4 (runTxPrepareProposal) - no state is updated
+I[2023-03-07|09:29:18.161] run tx                                       module=server mode=4 tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+D[2023-03-07|09:29:18.162] Received tick                                module=consensus old_ti="{Duration:4.907388s Height:6 Round:0 Step:RoundStepNewHeight}" new_ti="{Duration:3s Height:6 Round:0 Step:RoundStepPropose}"
+D[2023-03-07|09:29:18.163] Timer already stopped                        module=consensus 
+D[2023-03-07|09:29:18.163] Scheduled timeout                            module=consensus dur=3s height=6 round=0 step=RoundStepPropose
+I[2023-03-07|09:29:18.164] run msgs                                     module=server mode=4 msg="from_address:\"cosmos13tktw8hvst7w5rns0v5kt4cxqeaa6yvt380j34\" to_address:\"cosmos15k5g0h7zjf78wmq9q88ujwzf2cyxeudrt48zw0\" amount:<denom:\"stake\" amount:\"100\" > "
+
+The proposal is received by the validator
+D[2023-03-07|09:29:18.187] signed proposal                              module=consensus height=6 round=0 proposal="Proposal{6/0 (94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220:1:8009659D3AD5, -1) 8FAEE552E002 @ 2023-03-07T08:29:18.179458Z}"
+D[2023-03-07|09:29:18.188] Broadcast                                    module=p2p channel=32
+I[2023-03-07|09:29:18.205] received proposal                            module=consensus proposal="Proposal{6/0 (94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220:1:8009659D3AD5, -1) 8FAEE552E002 @ 2023-03-07T08:29:18.179458Z}"
+I[2023-03-07|09:29:18.227] received complete proposal block             module=consensus height=6 hash=94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220
+
+Enter prevote step
+D[2023-03-07|09:29:18.227] entering prevote step                        module=consensus height=6 round=0 current=6/0/RoundStepPropose
+I[2023-03-07|09:29:18.227] process proposal                             module=server height=6
+I[2023-03-07|09:29:18.228] run tx                                       module=server mode=5 tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+I[2023-03-07|09:29:18.229] run msgs                                     module=server mode=5 msg="from_address:\"cosmos13tktw8hvst7w5rns0v5kt4cxqeaa6yvt380j34\" to_address:\"cosmos15k5g0h7zjf78wmq9q88ujwzf2cyxeudrt48zw0\" amount:<denom:\"stake\" amount:\"100\" > "
+D[2023-03-07|09:29:18.229] prevote step: ProposalBlock is valid         module=consensus height=6 round=0
+D[2023-03-07|09:29:18.245] signed and pushed vote                       module=consensus height=6 round=0 vote="Vote{0:04D37D8F490D 6/00/SIGNED_MSG_TYPE_PREVOTE(Prevote) 94B23B818636 7C576E7FC595 @ 2023-03-07T08:29:18.243108Z}"
+D[2023-03-07|09:29:18.245] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:18.246] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:29:18.263] adding vote                                  module=consensus vote_height=6 vote_type=SIGNED_MSG_TYPE_PREVOTE val_index=0 cs_height=6
+D[2023-03-07|09:29:18.263] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:18.263] added vote to prevote                        module=consensus vote="Vote{0:04D37D8F490D 6/00/SIGNED_MSG_TYPE_PREVOTE(Prevote) 94B23B818636 7C576E7FC595 @ 2023-03-07T08:29:18.243108Z}" prevotes="VoteSet{H:6 R:0 T:SIGNED_MSG_TYPE_PREVOTE +2/3:94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220:1:8009659D3AD5(1) BA{1:x} map[]}"
+D[2023-03-07|09:29:18.263] updating valid block because of POL          module=consensus valid_round=-1 pol_round=0
+D[2023-03-07|09:29:18.263] Broadcast                                    module=p2p channel=32
+
+Enter precommit step
+hash=94b23b8186366a2536508234439dd571c33810043496bdb77cf1c8b4c85b5220 is the hash of block 6
+D[2023-03-07|09:29:18.263] entering precommit step                      module=consensus height=6 round=0 current=6/0/RoundStepPrevote
+D[2023-03-07|09:29:18.263] precommit step; +2/3 prevoted proposal block; locking module=consensus height=6 round=0 hash=94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220
+D[2023-03-07|09:29:18.279] signed and pushed vote                       module=consensus height=6 round=0 vote="Vote{0:04D37D8F490D 6/00/SIGNED_MSG_TYPE_PRECOMMIT(Precommit) 94B23B818636 0BFF4C46DBA3 @ 2023-03-07T08:29:18.277688Z}"
+D[2023-03-07|09:29:18.279] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:18.279] Attempt to update stats for non-existent peer module=consensus peer=
+D[2023-03-07|09:29:18.293] adding vote                                  module=consensus vote_height=6 vote_type=SIGNED_MSG_TYPE_PRECOMMIT val_index=0 cs_height=6
+D[2023-03-07|09:29:18.294] Broadcast                                    module=p2p channel=32
+D[2023-03-07|09:29:18.294] added vote to precommit                      module=consensus height=6 round=0 validator=04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF vote_timestamp="2023-03-07 08:29:18.277688 +0000 UTC" data=Votes:10/10(1.000)
+D[2023-03-07|09:29:18.294] entering new round with invalid args         module=consensus height=6 round=0 current=6/0/RoundStepPrecommit
+D[2023-03-07|09:29:18.294] entering precommit step with invalid args    module=consensus height=6 round=0 current=6/0/RoundStepPrecommit
+D[2023-03-07|09:29:18.294] entering commit step                         module=consensus height=6 commit_round=0 current=6/0/RoundStepPrecommit
+D[2023-03-07|09:29:18.294] commit is for a locked block; set ProposalBlock=LockedBlock module=consensus height=6 commit_round=0 block_hash=94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220
+D[2023-03-07|09:29:18.294] Broadcast                                    module=p2p channel=32
+I[2023-03-07|09:29:18.294] finalizing commit of block                   module=consensus height=6 hash=94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220 root=652C268EC0391B5DEDF744E871616628C3E78DF26A335EE748BF73ABF8756145 num_txs=1
+D[2023-03-07|09:29:18.294] committed block                              module=consensus height=6 block="Block{\n  Header{\n    Version:        {11 0}\n    ChainID:        chain1\n    Height:         6\n    Time:           2023-03-07 08:29:13.137286 +0000 UTC\n    LastBlockID:    3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46:1:BA3B7D2C49AF\n    LastCommit:     96EDF75997670239508BF497E9B11E9D0AD64821775F137C3365E9FF22989000\n    Data:           F6AA2A128299FAE30DC78E439FACA12BCE30B5AD44DAF3E23DACAE094D3F43A9\n    Validators:     CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    NextValidators: CFD528D0731B2550CFE031E53AA70A7B43B6712BD7D4A12C12CA4F7E5EFF65E8\n    App:            652C268EC0391B5DEDF744E871616628C3E78DF26A335EE748BF73ABF8756145\n    Consensus:      048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F\n    Results:        E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Evidence:       E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n    Proposer:       04D37D8F490D96D6A9D0D243F9C1B9E11FF4F7FF\n  }#94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220\n  Data{\n    6519CFE6D37279A9C9C2E18325CD8416DFD8F3391C63E86A85254CA504CD1847 (300 bytes)\n  }#F6AA2A128299FAE30DC78E439FACA12BCE30B5AD44DAF3E23DACAE094D3F43A9\n  EvidenceData{\n    \n  }#E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\n  Commit{\n    Height:     5\n    Round:      0\n    BlockID:    3B4DD13C4401BDE077377ED550457EE1D59FB54F11824E1F4827856160F4AA46:1:BA3B7D2C49AF\n    Signatures:\n      CommitSig{82ABEDD758F0 by 04D37D8F490D on 2 @ 2023-03-07T08:29:13.137286Z}\n  }#96EDF75997670239508BF497E9B11E9D0AD64821775F137C3365E9FF22989000\n}#94B23B8186366A2536508234439DD571C33810043496BDB77CF1C8B4C85B5220"
+I[2023-03-07|09:29:18.333] begin block                                  module=server hash=94b23b8186366a2536508234439dd571c33810043496bdb77cf1c8b4c85b5220 height=6 apphash=652c268ec0391b5dedf744e871616628c3e78df26a335ee748bf73abf8756145
+I[2023-03-07|09:29:18.334] minted coins from module account             module=x/bank amount=4stake from=mint
+
+When more than 2/3 of validators precommit for the same block in the same round, then the block is committed
+DeliverTx is executed and the result of executing MsgSend will update the state of the application
+I[2023-03-07|09:29:18.334] deliver tx                                   module=server tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+
+Run the transactions in mode 3 (runTxModeDeliver)
+I[2023-03-07|09:29:18.334] run tx                                       module=server mode=3 tx=Co8BCowBChwvY29zbW9zLmJhbmsudjFiZXRhMS5Nc2dTZW5kEmwKLWNvc21vczEzdGt0dzhodnN0N3c1cm5zMHY1a3Q0Y3hxZWFhNnl2dDM4MGozNBItY29zbW9zMTVrNWcwaDd6amY3OHdtcTlxODh1and6ZjJjeXhldWRydDQ4encwGgwKBXN0YWtlEgMxMDASVgpOCkYKHy9jb3Ntb3MuY3J5cHRvLnNlY3AyNTZrMS5QdWJLZXkSIwohApXyMPB92T8AkGSMnQowkE9N+4k24E7ayrmY/olKp0cREgQKAggBEgQQwJoMGkAQ2tf7haWRygBqKGKlJ9gVCaaR3V1zdPiS4u2idVPqxwevMQsEVLD7gYm6KobFgBrAs53HPt+cgHVar+vDYzOU
+I[2023-03-07|09:29:18.335] run msgs                                     module=server mode=3 msg="from_address:\"cosmos13tktw8hvst7w5rns0v5kt4cxqeaa6yvt380j34\" to_address:\"cosmos15k5g0h7zjf78wmq9q88ujwzf2cyxeudrt48zw0\" amount:<denom:\"stake\" amount:\"100\" > "
+I[2023-03-07|09:29:18.338] run msgs                                     module=server events=
+
+End block for height 5
+I[2023-03-07|09:29:18.338] end block                                    module=server height=6
+I[2023-03-07|09:29:18.338] executed block                               module=state height=6 num_valid_txs=1 num_invalid_txs=0
+
+Commit block
+app_hash=D3B6A70CD903DBF039DFC39701B4EB84806CF0203A5B7C4BEDD2F01B410056BF is Merkle root hash of the application state after commiting block 6
+This app_hash will be part of the header of block at height 7
+I[2023-03-07|09:29:18.354] commit                                       module=server 
+I[2023-03-07|09:29:18.384] commit synced                                module=server commit=436F6D6D697449447B5B323131203138322031363720313220323137203320323139203234302035372032323320313935203135312031203138302032333520313332203132382031303820323430203332203538203931203132342037352032333720323130203234302032372036352030203836203139315D3A367D
+I[2023-03-07|09:29:18.384] committed state                              module=state height=6 num_txs=1 app_hash=D3B6A70CD903DBF039DFC39701B4EB84806CF0203A5B7C4BEDD2F01B410056BF
+D[2023-03-07|09:29:18.384] snapshot is skipped                          module=server height=6
+D[2023-03-07|09:29:18.384] Updating evidence pool                       module=evidence last_block_height=6 last_block_time="2023-03-07 08:29:13.137286 +0000 UTC"
+
+The application continues creating new blocks

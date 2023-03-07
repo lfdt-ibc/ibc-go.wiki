@@ -5,6 +5,7 @@ The diagram contains 3 blocks at consecutive heights (72, 73 and 74) of a local 
 ![](./anatomy-of-headers/tendermint-cometbft-blocks.svg)
 
 Main ideas:
+
 - Each block consists (among other things) of a header, the transactions executed in the block, and the votes of all the validators that committed to the previous block.
 - The header contains metadata about the block and about the consensus, as well as commitments to the data in the current block, the previous block, and the results returned by the application.
 

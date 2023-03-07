@@ -24,9 +24,10 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 
 ## Knowledge sharing
 
-### Tendermint/CometBFT
+### CometBFT (Tendermint) & Cosmos SDK
 
 * [[Anatomy of blocks]]
+* [[Transaction flow]]
 
 ### IBC
 
