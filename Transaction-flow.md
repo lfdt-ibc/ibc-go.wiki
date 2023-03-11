@@ -23,6 +23,7 @@ The information in the links below should give extra context and more colour to 
 - [What is CometBFT](https://docs.cometbft.com/v0.34/introduction/what-is-cometbft).
 - [Byzantine Consensus Algorithm](https://docs.cometbft.com/v0.34/spec/consensus/consensus). This is a good explanation of the round-based protocol that is run to determine the next block.
 - [ABCI section in the CometBFT documentation](https://docs.cometbft.com/v0.34/spec/abci/).
+- [Transaction lifecycle](https://docs.cosmos.network/main/basics/tx-lifecycle). Good explanation of the lifecycle of a transaction from creation to committed state changes.
 - [Creating a built-in application in Go](https://docs.cometbft.com/v0.34/tutorials/go-built-in). This is a nice tutorial to gain some hands-on experience writing and simple ABCI application.
 - [How to read CometBFT logs](https://docs.cometbft.com/v0.34/core/how-to-read-logs).
 
