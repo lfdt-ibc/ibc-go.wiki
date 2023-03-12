@@ -82,12 +82,12 @@ Connection-related information is stored in the IBC store:
 | key | value |
 |-----|-------|
 | `[]byte("nextConnectionSequence")` | Next available connection sequence |
-| `[]byte("connections/" + {connection-id}`) | Connection end |
+| `[]byte("connections/" + {connectionID}`) | Connection end |
 | `[]byte("clients/" + {clientID} + "/connections"`) | Set of connection IDs associated with a particular client ID |
 
 ## Client creation
 
-Before creating a connection between `chain1` and `chain2` we need to create the light client on each chain tracking the counterparty's consensus state (see [hermes documentation for more details](https://hermes.informal.systems/commands/path-setup/clients.html#create-client)):
+Before creating a connection between `chain1` and `chain2` we need to create the light client on each chain tracking the counterparty's consensus state (see [hermes documentation for more details](https://hermes.informal.systems/documentation/commands/path-setup/clients.html#create-client)):
 
 ```
 > hermes --config config.toml create client \
@@ -96,18 +96,18 @@ Before creating a connection between `chain1` and `chain2` we need to create the
 ```
 ```rust
 SUCCESS CreateClient(
-    CreateClient(
-        Attributes {
-            client_id: ClientId(
-                "07-tendermint-0",
-            ),
-            client_type: Tendermint,
-            consensus_height: Height {
-                revision: 0,
-                height: 120,
-            },
-        },
-    ),
+  CreateClient(
+    Attributes {
+      client_id: ClientId(
+        "07-tendermint-0",
+      ),
+      client_type: Tendermint,
+      consensus_height: Height {
+        revision: 0,
+        height: 120,
+      },
+    },
+  ),
 )
 ```
 
@@ -118,18 +118,18 @@ SUCCESS CreateClient(
 ```
 ```rust
 SUCCESS CreateClient(
-    CreateClient(
-        Attributes {
-            client_id: ClientId(
-                "07-tendermint-0",
-            ),
-            client_type: Tendermint,
-            consensus_height: Height {
-                revision: 0,
-                height: 58,
-            },
-        },
-    ),
+  CreateClient(
+    Attributes {
+      client_id: ClientId(
+        "07-tendermint-0",
+      ),
+      client_type: Tendermint,
+      consensus_height: Height {
+        revision: 0,
+        height: 58,
+      },
+    },
+  ),
 )
 ```
 
@@ -179,7 +179,7 @@ It is [assigned](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/s
 
 ##### `delay_period`
 
-It is [assigned](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L883) the value entered in the command line [parameter of the `create connection` command of hermes](https://hermes.informal.systems/commands/path-setup/connections.html?highlight=delay%20period#non-zero-delay-connection), if any; otherwise it takes the default value 0. The delay period is the time that must pass before a consensus state can be used for packet verification.
+It is [assigned](https://github.com/informalsystems/ibc-rs/blob/v1.0.0/relayer/src/connection.rs#L883) the value entered in the command line [parameter of the `create connection` command of hermes](https://hermes.informal.systems/documentation/commands/path-setup/connections.html#non-zero-delay-connection), if any; otherwise it takes the default value 0. The delay period is the time that must pass before a consensus state can be used for packet verification.
 
 ##### `signer` 
 
