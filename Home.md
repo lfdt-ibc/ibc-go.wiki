@@ -31,5 +31,6 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 
 ### IBC
 
+* [[ibc-go class diagrams]]
 * [[CosmWasm and IBC]]
 * [[IBC solo machine]]
