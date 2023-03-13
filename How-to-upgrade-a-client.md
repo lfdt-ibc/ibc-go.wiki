@@ -170,7 +170,7 @@ We can use now ibc-go's REST interface to check the existence of the client stat
 
 ## Step 3: submit a governance proposal to upgrade client state on `chain1`
 
-We need now to prepare an [`UpgradeProposal`](https://github.com/cosmos/ibc-go/blob/main/docs/ibc/proto-docs.md#upgradeproposal) with an upgrade plan that contains the new IBC client state in the `upgraded_client_state` field. The upgrade plan must specify an upgrade height only (no upgrade time), and the client state should only include the fields common to all valid clients and zero out any client-customizable fields (such as the trusting period). Using the clien state retrieved from `chain2`'s REST API, we create the following upgraded client state with a new `unbonding_period` of 
+We need now to prepare an [`UpgradeProposal`](https://buf.build/cosmos/ibc/docs/main:ibc.core.client.v1#ibc.core.client.v1.UpgradeProposal) with an upgrade plan that contains the new IBC client state in the `upgraded_client_state` field. The upgrade plan must specify an upgrade height only (no upgrade time), and the client state should only include the fields common to all valid clients and zero out any client-customizable fields (such as the trusting period). Using the clien state retrieved from `chain2`'s REST API, we create the following upgraded client state with a new `unbonding_period` of 
 `2419200s`:
 
 ```json
