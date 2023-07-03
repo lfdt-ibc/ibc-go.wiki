@@ -41,7 +41,7 @@ The information in the links below should give extra context and more colour to 
 
 ### Application bootstrapping 
 
-When the application bootstraps, we can execute transactions and queries. The [Node Client section of the Cosmos SDK documentation](https://docs.cosmos.network/main/core/node) will ore details of how the full node starts. Here we will focus to explore sections of the codebase where the application initializes and connects to the ABCI client and the CometBFT HTTP RPC server. The ABCI client will allow the underlying consensus engine to communicate with the ABCI application (to send ABCI messages like `CheckTx` or `DeliverTx`); and the RPC server will be used by the application to broadcast transactions to the CometBFT node.
+When the application bootstraps, we can execute transactions and queries. The [Node Client section of the Cosmos SDK documentation](https://docs.cosmos.network/main/core/node) gives details of how the full node starts. Here we will focus to explore sections of the codebase where the application initializes and connects to the ABCI client and the CometBFT HTTP RPC server. The ABCI client will allow the underlying consensus engine to communicate with the ABCI application (to send ABCI messages like `CheckTx` or `DeliverTx`); and the RPC server will be used by the application to broadcast transactions to the CometBFT node.
 
 - **Cosmos SDK**: [calling `NewRootCommand`](https://github.com/cosmos/cosmos-sdk/blob/v0.47.0-rc3/simapp/simd/main.go#L13) creates a new root command for `simd`, the chain binary implementing the CometBFT ABCI application. 
 - **Cosmos SDK**: inside `NewRootCommand` two relevant things happen:
