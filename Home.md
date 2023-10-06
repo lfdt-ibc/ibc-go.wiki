@@ -15,6 +15,7 @@ ibc-go is the Go implementation of the [IBC protocol](https://github.com/cosmos/
 
 ## Deep dives
 
+* [[Light clients]]
 * [[Connection handshake]]
 
 ## Tutorials
