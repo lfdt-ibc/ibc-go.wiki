@@ -45,7 +45,6 @@ Client and consensus related information is stored in the IBC store:
 
 | key | value |
 |-----|-------|
-| `[]byte("nextClientSequence")` | Next available connection sequence |
 | `[]byte("clients/" + {clientID} + "/clientState"`) | Connection end |
 | `[]byte("clients/" + {clientID} + "/consensusStates/" + {revision} + "-" + {height}`) | Consensus state at a given revision and height |
 
