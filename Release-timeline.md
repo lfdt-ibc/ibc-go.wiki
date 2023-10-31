@@ -1,4 +1,4 @@
-_Expected release timeline as of October 6th, 2023_
+_Expected release timeline as of October 31st, 2023_
 
 - `v8.0.0` - November 2023.
 - `wasm/v0.1.0` - November 2023.
