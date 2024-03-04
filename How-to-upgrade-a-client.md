@@ -18,7 +18,7 @@ This guide is relevant only for Tendermint chains that would break counterparty 
 
 Some other useful resources:
 - [How to Upgrade IBC Chains and their Clients](https://ibc.cosmos.network/main/ibc/upgrades/quick-guide.html) for the ibc-go documentation.
-- [Testing Client Upgrade](https://hermes.informal.systems/commands/upgrade/test.html) from hermes documentation.
+- [Testing Client Upgrade](https://hermes.informal.systems/documentation/commands/upgrade/test.html) from hermes documentation.
 
 ## Step 1: change the `gov` parameters in `genesis.json`
 
